@@ -22,6 +22,12 @@
   event: "Open Source SecurityCon - KubeCon + CloudNativeCon Europe 2026"
   year: "2026"
 
+- title: "AI on Kubernetes: A Community Roundtable on What's Working, What's Not"
+  url: "https://www.youtube.com/watch?v=2CY91mPxj50"
+  thumbnail: "https://img.youtube.com/vi/2CY91mPxj50/0.jpg"
+  event: "KCD Delhi 2026"
+  year: "2026"
+
 - title: "Who Authorised That Agent? Accountability and Identity in Agent-Native Kubernetes"
   url: "https://www.youtube.com/watch?v=6uPiNumBlNA"
   thumbnail: "https://img.youtube.com/vi/6uPiNumBlNA/0.jpg"
