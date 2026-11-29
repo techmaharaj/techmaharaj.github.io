@@ -22,6 +22,12 @@
   event: "Open Source SecurityCon - KubeCon + CloudNativeCon Europe 2026"
   year: "2026"
 
+- title: "Accountable AI on Kubernetes: How platforms enforce what RBAC can't"
+  url: "https://www.youtube.com/watch?v=v20gXGyGUfU"
+  thumbnail: "https://img.youtube.com/vi/v20gXGyGUfU/0.jpg"
+  event: "PlatformCon - 2026"
+  year: "2026"
+
 - title: "AI on Kubernetes: A Community Roundtable on What's Working, What's Not"
   url: "https://www.youtube.com/watch?v=2CY91mPxj50"
   thumbnail: "https://img.youtube.com/vi/2CY91mPxj50/0.jpg"
