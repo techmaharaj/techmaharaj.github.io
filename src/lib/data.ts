@@ -175,9 +175,10 @@ function paragraphs(text: string): string[] {
 }
 
 /** YouTube descriptions carry links, hashtags and timestamps. Keep the prose only. */
-function cleanDescription(text: string): string[] {
+function cleanDescription(text: string, title?: string): string[] {
+  const t = title ? nodash(title).trim() : undefined;
   return paragraphs(text)
-    .filter((p) => !/https?:\/\//.test(p) && !/^(#\w+\s*)+$/.test(p) && !/^\d{1,2}:\d{2}/.test(p))
+    .filter((p) => p !== t && !/https?:\/\//.test(p) && !/^(#\w+\s*)+$/.test(p) && !/^\d{1,2}:\d{2}/.test(p))
     .slice(0, 5);
 }
 
@@ -204,7 +205,7 @@ export const talks: Talk[] = (() => {
     if (t.abstract) abstractParas = paragraphs(t.abstract);
     else if (sess?.abstract) { abstractParas = paragraphs(sess.abstract); abstractSource = 'Sessionize'; }
     else if (v?.description) {
-      abstractParas = cleanDescription(v.description);
+      abstractParas = cleanDescription(v.description, v.title);
       if (abstractParas.length) abstractSource = 'YouTube';
     }
     let host: string | undefined;

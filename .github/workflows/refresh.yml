@@ -1,0 +1,43 @@
+name: refresh data
+# Fetches YouTube, Sessionize, Credly and calendar data into src/data/generated/
+# and commits it when something changed. That commit makes Cloudflare Pages rebuild.
+on:
+  schedule:
+    - cron: '0 0 * * *'   # 05:30 IST. Schedules only run from the default branch (main), so this starts at go-live.
+  push:
+    branches: [astro, main]
+    paths:
+      - src/data/talks.yaml
+      - src/data/site.json
+      - scripts/refresh.mjs
+      - .github/workflows/refresh.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch data
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: node scripts/refresh.mjs
+      - name: Commit changes
+        run: |
+          git add src/data/generated
+          if git diff --cached --quiet; then echo "No data changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh generated data"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
