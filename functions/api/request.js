@@ -1,7 +1,7 @@
-// Cloudflare Pages Function: POST /api/request
+// POST /api/request, called from worker/index.js (works as a Pages Function too).
 // Checks the honeypot and Turnstile, validates the fields, then hands the request to the
 // Google Apps Script web app, which adds a Sheet row and sends both emails.
-// Pages variables: TURNSTILE_SECRET, REQUEST_WEBHOOK, REQUEST_TOKEN.
+// Worker variables and secrets: TURNSTILE_SECRET, REQUEST_WEBHOOK, REQUEST_TOKEN.
 
 const LIMITS = {
   name: 120, email: 200, org: 200, website: 300, kind: 80, topic: 80,
