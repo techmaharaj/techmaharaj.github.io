@@ -34,3 +34,8 @@ jobs:
           echo "talk pages: $(ls dist/talks | grep -vc index.html)"
           grep -c 'application/ld+json' dist/index.html dist/talks/the-prompt-layer/index.html
           ls -la dist/_astro/*.webp dist/og-default.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
