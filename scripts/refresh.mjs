@@ -126,6 +126,7 @@ async function youtube() {
   const videos = {};
   const key = process.env.YT_API_KEY;
   const failed = [];
+  let firstError;
   if (key) {
     for (let i = 0; i < ytIds.length; i += 50) {
       const ids = ytIds.slice(i, i + 50);
@@ -159,6 +160,7 @@ async function youtube() {
         };
       } catch (e) {
         failed.push(id);
+        firstError ??= e.message;
       }
       await new Promise((r) => setTimeout(r, 400));
     }
@@ -167,7 +169,7 @@ async function youtube() {
     if (!videos[id] && old.videos?.[id]) videos[id] = old.videos[id]; // keep last good
     if (!videos[id] && !failed.includes(id)) failed.push(id);
   }
-  if (failed.length) warn(`YouTube: no fresh data for ${failed.length} of ${ytIds.length} videos (${failed.join(', ')}); kept last good where there was one`);
+  if (failed.length) warn(`YouTube: no fresh data for ${failed.length} of ${ytIds.length} videos (${failed.join(', ')}); kept last good where there was one${firstError ? `. First error: ${firstError}` : ''}${key ? '' : '. Add the YT_API_KEY secret to fix this.'}`);
   if (Object.keys(videos).length === 0 && ytIds.length > 0) throw new Error('YouTube returned nothing at all');
   await writeGen('youtube.json', { videos });
 }

@@ -25,6 +25,7 @@
   event: "Platform Engineering Day - KubeCon + CloudNativeCon North America 2026"
   date: "2026-11-09"
   type: talk
+  sessionize: https://sessionize.com/s/atulpriya-sharma/platform-engineerings-missing-chapter-services-org/195052
   video: https://www.youtube.com/watch?v=23hZNU1XI7c
   topics: [platform-engineering]
   highlight: true
@@ -69,6 +70,7 @@
   event: "CloudXAI Summit - Bangalore"
   date: "2026"
   type: talk
+  sessionize: https://sessionize.com/s/atulpriya-sharma/who-authorized-that-agent-accountability-and-ident/195055
   video: https://www.youtube.com/watch?v=6uPiNumBlNA
   repo: https://github.com/techmaharaj/cloudxai-demo
   topics: [ai-agents, security-governance]
@@ -114,6 +116,7 @@
   event: "CNCF-hosted Co-located Events, KubeCon NA 2026"
   date: "2026-11"
   type: talk
+  sessionize: https://sessionize.com/s/atulpriya-sharma/cncf-platform-engineering-technical-community-grou/195050
   video: https://www.youtube.com/watch?v=hU1BCAE8yP4
   topics: [platform-engineering]
 
@@ -157,6 +160,7 @@
   event: "Platform Engineering Day - KubeCon + CloudNativeCon Europe 2025"
   date: "2025-04-01"
   type: talk
+  sessionize: https://sessionize.com/s/atulpriya-sharma/platform-abstractions-an-asset-or-liability-lets-u/131877
   video: https://www.youtube.com/watch?v=M5X5NCzlzIA
   topics: [platform-engineering]
 
@@ -207,6 +211,7 @@
   event: "Cloud Native University - KubeCon + CloudNativeCon North America 2024"
   date: "2024-11-12"
   type: talk
+  sessionize: https://sessionize.com/s/atulpriya-sharma/mastering-myself-before-mastering-kyverno-lessons-/126194
   video: https://www.youtube.com/watch?v=phwVttZYt4Q
   topics: [security-governance]
 
