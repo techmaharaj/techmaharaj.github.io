@@ -122,6 +122,32 @@ const selects = [
 </div>
 {site.turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <script>
+  const form = document.getElementById('reqform') as HTMLFormElement | null;
+  const status = document.getElementById('fstatus');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!status) return;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]');
+    if (btn) btn.disabled = true;
+    status.className = 'fstatus';
+    let ok = false;
+    let message = 'Something went wrong and the request was not sent. Please try again.';
+    try {
+      const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      const out = await r.json();
+      ok = Boolean(out.ok);
+      message = out.message ?? message;
+    } catch {
+      /* keep the default message */
+    }
+    status.textContent = message;
+    status.className = `fstatus ${ok ? 'ok' : 'err'}`;
+    if (ok) form.reset();
+    (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+    if (btn) btn.disabled = false;
+    status.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+
   document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((b) => {
     b.addEventListener('click', async () => {
       const el = document.getElementById(b.dataset.copy ?? '');
