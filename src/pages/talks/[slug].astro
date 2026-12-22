@@ -93,7 +93,7 @@ const jsonLd = talkLd(t, description, new URL(Astro.url.pathname, Astro.site).hr
     <section class="sec" style="padding-top:0">
       <div class="sec-head"><h2 style="font-size:2rem">More talks on <em>{TOPIC_LABEL[relatedTopic].toLowerCase().replace(/^ai/, 'AI')}</em></h2><a href="/talks/">All talks →</a></div>
       <div class="ideas">
-        {related.map((r) => <div class="idea"><h3 style="font-style:normal;font-size:1.3rem"><a href={`/talks/${r.slug}/`} style="text-decoration:none">{r.title}</a></h3><p class="meta">{r.event}, {fmtDate(r.date)}</p></div>)}
+        {related.map((r) => <div class="idea"><h3 style="font-style:normal;font-size:1.3rem"><a href={`/talks/${r.slug}/`} style="text-decoration:none">{r.title}</a></h3><p class="meta">{r.event}{r.date.length > 4 ? `, ${fmtDate(r.date)}` : r.event.includes(r.year) ? '' : `, ${r.year}`}</p></div>)}
       </div>
     </section>
   )}
