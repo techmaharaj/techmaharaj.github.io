@@ -265,7 +265,8 @@ function parseIcs(text) {
           .split('\n')
           .map((x) => x.trim().replace(/^Session \d+\.\s*/i, ''))
           .find((x) => x && !/^https?:\/\//.test(x));
-        if (note) cur.note = note.slice(0, 120);
+        // Only the first two sentences go on the site (time and track); anything after is treated as a private note.
+        if (note) cur.note = (note.match(/[^.]+(\.(?=\s|$))?/g) ?? []).slice(0, 2).join('').trim().slice(0, 120);
       } else if (key === 'TRANSP' && val === 'TRANSPARENT') cur.transparent = true;
     }
   }
