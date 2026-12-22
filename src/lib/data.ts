@@ -285,7 +285,6 @@ const SpeakerSchema = z
   .object({
     bios: z.object({ short: z.string(), medium: z.string(), long: z.string() }),
     formats: z.string(),
-    stages: z.array(z.string()),
     logistics: z.array(z.object({ label: z.string(), text: z.string() })),
   })
   .strict();
@@ -359,3 +358,30 @@ export const about = (() => {
   if (!r.success) throw new Error(`src/data/about.yaml: ${r.error.issues.map((x) => `${x.path.join('.')}: ${x.message}`).join('; ')}`);
   return r.data;
 })();
+
+/** "Platform Engineering Day - KubeCon + CloudNativeCon Europe 2026" -> "Platform Engineering Day". */
+export function eventShort(e: string): string {
+  const rules: [RegExp, string][] = [
+    [/Platform Engineering Day/i, 'Platform Engineering Day'],
+    [/Open Source SecurityCon/i, 'Open Source SecurityCon'],
+    [/Cloud Native University/i, 'Cloud Native University'],
+    [/KubeCon.*(North America|\bNA\b)/i, 'KubeCon North America'],
+    [/KubeCon.*(Europe|\bEU\b)/i, 'KubeCon Europe'],
+    [/KubeCon.*India/i, 'KubeCon India'],
+    [/BrightTALK/i, 'BrightTALK'],
+    [/InfraCloud/i, 'InfraCloud webinars'],
+    [/LitmusChaos/i, 'LitmusChaos'],
+    [/Cloud Native Hyderabad/i, 'Cloud Native Hyderabad'],
+    [/Packt/i, 'Packt'],
+    [/podcast/i, 'Podcasts'],
+  ];
+  for (const [re, name] of rules) if (re.test(e)) return name;
+  return e.split(/ - |, /)[0].replace(/\b20\d\d\b/g, '').replace(/\s+/g, ' ').trim();
+}
+
+/** Distinct short event names for a topic's talks, most frequent first. */
+export function eventsFor(slug: string): string[] {
+  const n = new Map<string, number>();
+  for (const t of talksOn(slug)) n.set(eventShort(t.event), (n.get(eventShort(t.event)) ?? 0) + 1);
+  return [...n.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => k);
+}

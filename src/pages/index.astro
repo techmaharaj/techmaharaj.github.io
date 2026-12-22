@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { site, talks, ideas, badges, badgeTotal, upcoming, articles, fmtDate, roundDown, talkBySlug, pcCount } from '../lib/data';
 import { getPosts } from '../lib/blog';
+import RequestForm from '../components/RequestForm.astro';
 import { headshotImage, headshotResponsive } from '../lib/images';
 import { personLd } from '../lib/schema';
 
@@ -98,8 +99,8 @@ const description = `${site.person} (${site.alternateName}) leads developer rela
       <div>
         <div class="sec-head" style="margin-bottom:18px"><h2>Where I'll <em>be</em></h2>{site.calendarIcs && <a href={site.calendarIcs}>Subscribe ↗</a>}</div>
         {upcoming.length ? (
-          <ul class="cal">
-            {upcoming.slice(0, 6).map((e) => (
+          <ul class="cal scroll" id="cal">
+            {upcoming.map((e) => (
               <li><span class="d">{fmtDate(e.start.slice(0, 10))}</span><div><b>{e.url ? <a href={e.url}>{e.title}</a> : e.title}</b>{(e.location || e.note) && <div class="meta">{[e.location, e.note].filter(Boolean).join(' · ')}</div>}</div></li>
             ))}
           </ul>
@@ -108,14 +109,16 @@ const description = `${site.person} (${site.alternateName}) leads developer rela
         )}
         {site.calendarIcs && <div class="source">Live from my public engagements calendar, updated automatically</div>}
       </div>
-      <div class="ctabox">
+      <div class="ctabox" id="request">
         <h3>Bring me to your event, team or podcast</h3>
-        <p style="margin:0;color:#433c33">Tell me the date, the audience and what you'd like them to leave with. I reply to every request within a week.</p>
-        <div class="row">
-          <a class="btn ink" href="/speaking/#request">Send a request</a>
-          {site.booking.call && <a class="btn" href={site.booking.call}>Book a 20-min call</a>}
-          {site.booking.topmate && <a class="btn" href={site.booking.topmate}>1:1 on Topmate</a>}
-        </div>
+        <p style="margin:0;color:#433c33">Tell me the date and what you'd like the audience to leave with. I reply to every request within a week. Organisers who need the full details can use the <a href="/speaking/#request">speaker kit form</a>.</p>
+        <RequestForm compact />
+        {(site.booking.call || site.booking.topmate) && (
+          <div class="row">
+            {site.booking.call && <a class="btn sm" href={site.booking.call}>Book a 20-min call</a>}
+            {site.booking.topmate && <a class="btn sm" href={site.booking.topmate}>1:1 on Topmate</a>}
+          </div>
+        )}
       </div>
     </div>
   </section>
@@ -131,4 +134,17 @@ const description = `${site.person} (${site.alternateName}) leads developer rela
   </div></div>
 </section>
 )}
+<script>
+  // Show exactly four events; the rest scroll inside the list.
+  const cal = document.getElementById('cal');
+  const fit = () => {
+    if (!cal) return;
+    const items = cal.querySelectorAll('li');
+    if (items.length <= 4) return void (cal.style.maxHeight = 'none');
+    const fourth = items[3] as HTMLElement;
+    cal.style.maxHeight = `${fourth.offsetTop + fourth.offsetHeight - (items[0] as HTMLElement).offsetTop + 2}px`;
+  };
+  fit();
+  addEventListener('resize', fit);
+</script>
 </Base>
