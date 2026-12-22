@@ -1,5 +1,4 @@
 {
- "fetched": null,
  "total": 44,
  "badges": [
   {
@@ -21,6 +20,11 @@
    "name": "Exam Contributor: Certified Cloud Native Platform Engineering Associate",
    "url": "https://www.credly.com/badges/e5ba8e3e-3776-4a00-9373-5a4ed43fde05",
    "image": "https://images.credly.com/images/4b9a5dd2-c8f1-4108-bc6f-69a58d458baf/blob"
+  },
+  {
+   "name": "Platform Engineering Day Europe 2027 Program Committee Member Badge",
+   "url": "https://www.credly.com/badges/78a28923-dc12-4871-898a-9e8942a70f8a",
+   "image": "https://images.credly.com/images/88db4c83-0c66-4787-8245-64f87892b42a/blob"
   },
   {
    "name": "Program Committee Member: KubeCon + CloudNativeCon Europe 2027",
@@ -68,14 +72,14 @@
    "image": "https://images.credly.com/images/ef6d74cf-11ec-40f7-bc27-6e95e4d2e901/blob"
   },
   {
+   "name": "Platform Engineering Day EU 2026 Program Committee Member Badge",
+   "url": "https://www.credly.com/badges/67837b2f-209a-479a-b317-1749d287a1fd",
+   "image": "https://images.credly.com/images/dfa2f267-0250-442d-8438-8630216135c5/blob"
+  },
+  {
    "name": "Program Committee Member: KubeCon + CloudNativeCon Europe 2026",
    "url": "https://www.credly.com/badges/18689258-5ca3-4f09-9593-8fb16facc22c",
    "image": "https://images.credly.com/images/f09ecd0d-af5b-4933-9919-5db84511eae4/blob"
-  },
-  {
-   "name": "Organizer - 2025 Cloud Native Community Group",
-   "url": "https://www.credly.com/badges/85438129-8185-4276-9082-849360c4907c",
-   "image": "https://images.credly.com/images/3345c743-16f5-441a-ac06-82ee980b23ab/blob"
   },
   {
    "name": "Platform Engineering Day NA 2025 Speaker Badge",
@@ -86,6 +90,11 @@
    "name": "Speaker: KubeCon + CloudNativeCon North America 2025",
    "url": "https://www.credly.com/badges/0ec568bd-6b75-4125-83e4-7ba399c33fcd",
    "image": "https://images.credly.com/images/bade9cce-2243-4c38-8470-9b50c90cdac2/blob"
+  },
+  {
+   "name": "Platform Engineering Day NA 2025 Program Committee Member Badge",
+   "url": "https://www.credly.com/badges/c0393f31-bc2a-42ce-a84e-cb6e6d3a0592",
+   "image": "https://images.credly.com/images/87b4e7f3-5809-44fd-a901-86a6384a426b/blob"
   },
   {
    "name": "Speaker - KCD Bangalore 2025",
@@ -101,6 +110,11 @@
    "name": "Platform Engineering Day EU 2025 Speaker Badge",
    "url": "https://www.credly.com/badges/11bbee01-5796-4a44-936c-8f7c022824a2",
    "image": "https://images.credly.com/images/a78d70ec-c0ed-48a1-88e6-a750f4371303/blob"
+  },
+  {
+   "name": "Platform Engineering Day EU 2025 Program Committee Member Badge",
+   "url": "https://www.credly.com/badges/88faf7bc-9648-4002-8f47-f1da2f51f7a8",
+   "image": "https://images.credly.com/images/17efdfe4-1b72-4747-ae88-809fc03fd47b/blob"
   },
   {
    "name": "Speaker: KubeCon + CloudNativeCon India 2024",
@@ -132,5 +146,6 @@
    "url": "https://www.credly.com/badges/8bcf5482-1623-4c1e-a156-22dc7efdaefb",
    "image": "https://images.credly.com/images/4e83a9e0-c413-4e68-833f-29f1bbb7de69/image.png"
   }
- ]
+ ],
+ "fetched": "2026-12-22T08:17:59.553Z"
 }
