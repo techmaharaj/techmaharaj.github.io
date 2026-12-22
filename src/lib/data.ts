@@ -284,9 +284,8 @@ export const ideas = check(IdeaSchema, parse(ideasRaw, 'src/data/ideas.yaml'), '
 const SpeakerSchema = z
   .object({
     bios: z.object({ short: z.string(), medium: z.string(), long: z.string() }),
-    featured: z.array(z.string()),
     formats: z.string(),
-    stages: z.string(),
+    stages: z.array(z.string()),
     logistics: z.array(z.object({ label: z.string(), text: z.string() })),
   })
   .strict();

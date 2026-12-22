@@ -92,3 +92,7 @@ nav.top{padding:18px 0}
   .bio header{flex-wrap:wrap;gap:8px}
   footer.site ul{flex-wrap:wrap;gap:12px 18px}
 }
+
+/* speaker kit: past stages in two columns */
+.stages{columns:2;column-gap:40px;margin:0;padding-left:20px;font-family:"Newsreader",serif;font-size:1.15rem;line-height:1.5}
+.stages li{break-inside:avoid;margin-bottom:6px}

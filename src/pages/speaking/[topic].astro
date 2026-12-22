@@ -29,7 +29,7 @@ const jsonLd = {
 <div class="wrap">
   <header class="phead">
     <div class="crumbs"><a href="/">Home</a> / <a href="/speaking/">Speaker kit</a> / {topic.label}</div>
-    <div class="kicker" style="margin-top:22px">Speaking topic</div>
+    <div class="kicker" style="margin-top:22px">Talks by {site.person}</div>
     <h1>{topic.h1}</h1>
     {topic.intro.map((p, i) => <p style={i ? 'margin-top:14px' : undefined} set:html={md(p)} />)}
     <div style="display:flex;gap:12px;margin-top:26px;flex-wrap:wrap">

@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { site, speaker, talks, topics, talksOn, talkBySlug, md, wordCount, type Talk } from '../../lib/data';
+import { site, speaker, talks, topics, talksOn, md, wordCount } from '../../lib/data';
 import { headshotResponsive } from '../../lib/images';
 
 const id = site.headshotDriveId;
@@ -11,7 +11,6 @@ const bios = [
   ['medium', 'Medium', speaker.bios.medium],
   ['long', 'Long', speaker.bios.long],
 ] as const;
-const featured = speaker.featured.map((s) => talkBySlug(s)).filter((t): t is Talk => Boolean(t));
 const select = (name: string, label: string, options: string[]) => ({ name, label, options });
 const selects = [
   select('kind', 'What are you looking for?', ['Keynote', 'Session talk', 'Panel', 'Workshop', 'Webinar or podcast', 'Internal / team session', 'Advisory or consulting']),
@@ -28,7 +27,6 @@ const selects = [
 
   <div class="kitgrid">
     <ul class="kitnav">
-      <li><a href="#watch">Watch first</a></li>
       <li><a href="#headshots">Headshots</a></li>
       <li><a href="#bios">Bios</a></li>
       <li><a href="#topics">Topics</a></li>
@@ -38,20 +36,6 @@ const selects = [
     </ul>
 
     <div>
-      <div class="block" id="watch">
-        <h2>Watch me first</h2>
-        <p style="margin:0 0 18px">Three recordings that show how I work on stage. Every other talk is on the <a href="/talks/">talks page</a>.</p>
-        <div class="ideas" style="border-top:0">
-          {featured.map((t) => (
-            <a class="idea" href={`/talks/${t.slug}/`} style="text-decoration:none">
-              {t.thumb && <img src={t.thumb} alt="" loading="lazy" width="320" height="180" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--ink);display:block;margin-bottom:10px">}
-              <h3 style="font-style:normal;font-size:1.2rem;margin:0 0 4px">{t.cleanTitle}</h3>
-              <p class="meta" style="margin:0">{t.type === 'keynote' ? 'Keynote · ' : ''}{t.event}</p>
-            </a>
-          ))}
-        </div>
-      </div>
-
       <div class="block" id="headshots">
         <h2>Headshots</h2>
         <div style="display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start">
@@ -89,7 +73,7 @@ const selects = [
 
       <div class="block" id="stages">
         <h2>Past stages</h2>
-        <p style="font-family:'Newsreader',serif;font-size:1.25rem;line-height:1.6;margin:0">{speaker.stages}</p>
+        <ul class="stages">{speaker.stages.map((x) => <li>{x}</li>)}</ul>
         <p style="margin-top:16px"><a href="/talks/">See all {talks.length} talks →</a></p>
       </div>
 

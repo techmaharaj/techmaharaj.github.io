@@ -7,19 +7,19 @@ intro: >-
 now:
   - At Improving I lead DevRel strategy for our clients, which covers content, community and a lot of technical evangelism. I still build things, though. My homelab runs k3s, I write my own MCP servers, and every demo I show on stage is one I've built and broken more than once.
   - I've spoken at every KubeCon since Chicago 2023, gave the [DX Is the New UX](/talks/dx-is-the-new-ux/) keynote at KubeCon India 2025, and keynoted KCD Sri Lanka, KCD New Delhi and KCD Gujarat. All {talks} talks, with recordings where they exist, are on the [talks page](/talks/).
-timeline:
-  - when: 2014 to 2021
-    where: Wipro
-    role: Software Engineer, then Senior Software Engineer
-    text: Joined as a software engineer, writing test automation in C# and building internal portals. As a senior engineer I ran the innovation charter for a global logistics account, which meant prototypes, hackathons, a few Android apps and pitching ideas to client CIOs.
-  - when: 2021 to 2025
-    where: InfraCloud
-    role: Developer Advocate, then Senior Developer Advocate
-    text: I led a team of developer advocates, planned the content across blogs and social media, and maintained the open source project Paralus all the way into the CNCF Sandbox.
+timeline:  # newest first
   - when: 2025 onwards
     where: Improving
     role: Principal Developer Advocate
     text: InfraCloud was acquired by Improving in 2025. I lead developer relations for clients in platform engineering, cloud native and AI.
+  - when: 2021 to 2025
+    where: InfraCloud
+    role: Developer Advocate, then Senior Developer Advocate
+    text: I led a team of developer advocates, planned the content across blogs and social media, and maintained the open source project Paralus all the way into the CNCF Sandbox.
+  - when: 2014 to 2021
+    where: Wipro
+    role: Software Engineer, then Senior Software Engineer
+    text: Joined as a software engineer, writing test automation in C# and building internal portals. As a senior engineer I ran the innovation charter for a global logistics account, which meant prototypes, hackathons, a few Android apps and pitching ideas to client CIOs.
 community:
   - Co-chair, [KubeCon + CloudNativeCon India 2025](https://www.cncf.io/announcements/2025/05/07/cncf-announces-speakers-and-sessions-for-kubecon-cloudnativecon-india/), the first time CNCF's flagship came to Hyderabad
   - Co-chair, [CNCF Platform Engineering Technical Community Group](https://cnpe.netlify.app)
