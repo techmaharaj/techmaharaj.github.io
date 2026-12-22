@@ -11,10 +11,7 @@ const bios = [
   ['medium', 'Medium', speaker.bios.medium],
   ['long', 'Long', speaker.bios.long],
 ] as const;
-const select = (name: string, label: string, options: string[]) => ({ name, label, options });
-const selects = [
-  select('kind', 'What are you looking for?', ['Keynote', 'Session talk', 'Panel', 'Workshop', 'Webinar or podcast', 'Internal / team session', 'Advisory or consulting']),
-];
+const kinds = ['Keynote', 'Session talk', 'Panel', 'Workshop', 'Webinar or podcast', 'Internal / team session', 'Advisory or consulting'];
 ---
 <Base title={`Speaker kit: bio, headshots and talk topics · ${site.person}`} description={`Invite ${site.person} to speak. Download bios and headshots, see talk topics on platform engineering, AI agents, DevOps, developer experience, community and content strategy, and send a request.`}>
 <div class="wrap">
@@ -89,19 +86,19 @@ const selects = [
         <p style="margin:0 0 22px;color:#433c33">You'll get a confirmation email straight away, and a reply from me within a week.</p>
         <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:36px">
           <form class="req" id="reqform" method="post" action="/api/request">
-            <div><label for="f-name">Your name</label><input id="f-name" name="name" required maxlength="120" autocomplete="name"></div>
-            <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" required maxlength="200" autocomplete="email"></div>
-            <div><label for="f-org">Event or company</label><input id="f-org" name="org" required maxlength="200" autocomplete="organization"></div>
-            <div><label for="f-site">Event website</label><input id="f-site" name="website" type="url" maxlength="300" placeholder="https://"></div>
-            {selects.map((s) => (
-              <div><label for={`f-${s.name}`}>{s.label}</label><select id={`f-${s.name}`} name={s.name}>{s.options.map((o) => <option>{o}</option>)}</select></div>
-            ))}
-            <div><label for="f-topic">Topic</label><select id="f-topic" name="topic">{topics.map((t) => <option data-slug={t.slug}>{t.h1}</option>)}<option>Something else</option></select></div>
-            <div><label for="f-dates">Date(s)</label><input id="f-dates" name="dates" maxlength="120" placeholder="14 May 2027"></div>
-            <div><label for="f-format">In person or virtual</label><select id="f-format" name="format"><option>In person</option><option>Virtual</option><option>Either</option></select></div>
-            <div><label for="f-audience">Expected audience</label><select id="f-audience" name="audience"><option>Under 50</option><option>50 to 200</option><option>200 to 1,000</option><option>1,000+</option></select></div>
-            <div><label for="f-budget">Travel and honorarium</label><select id="f-budget" name="budget"><option>Flights + 2 nights covered</option><option>Travel + honorarium</option><option>Community event, no budget</option><option>Not applicable (virtual)</option></select></div>
-            <div class="full"><label for="f-msg">Anything else</label><textarea id="f-msg" name="message" rows="4" maxlength="4000" placeholder="Who's in the room and what should they leave with?"></textarea></div>
+            <p class="note full" style="margin:0">Fields marked <span class="req-star">*</span> are required.</p>
+            <div><label for="f-name">Your name <span class="req-star">*</span></label><input id="f-name" name="name" required minlength="2" maxlength="120" autocomplete="name"></div>
+            <div><label for="f-email">Email <span class="req-star">*</span></label><input id="f-email" name="email" type="email" required maxlength="200" autocomplete="email" pattern="[^@\s<>()]+@[^@\s<>()]+\.[A-Za-z]{2,}" title="An email address like name@company.com"></div>
+            <div><label for="f-org">Event or company <span class="req-star">*</span></label><input id="f-org" name="org" required minlength="2" maxlength="200" autocomplete="organization"></div>
+            <div><label for="f-kind">What are you looking for? <span class="req-star">*</span></label><select id="f-kind" name="kind" required><option value="">Choose one</option>{kinds.map((o) => <option>{o}</option>)}</select></div>
+            <div><label for="f-topic">Topic <span class="req-star">*</span></label><select id="f-topic" name="topic" required><option value="">Choose one</option>{topics.map((t) => <option data-slug={t.slug}>{t.h1}</option>)}<option>Something else</option></select></div>
+            <div class="ev-only"><label for="f-site">Event website</label><input id="f-site" name="website" type="url" maxlength="300" placeholder="https://"></div>
+            <div class="ev-only"><label for="f-start">Date <span class="req-star">*</span></label><input id="f-start" name="date_start" type="date" required></div>
+            <div class="ev-only"><label for="f-end">End date (if more than one day)</label><input id="f-end" name="date_end" type="date"></div>
+            <div class="ev-only"><label for="f-format">In person or virtual <span class="req-star">*</span></label><select id="f-format" name="format" required><option value="">Choose one</option><option>In person</option><option>Virtual</option><option>Either</option></select></div>
+            <div class="ev-only"><label for="f-audience">Expected audience <span class="req-star">*</span></label><select id="f-audience" name="audience" required><option value="">Choose one</option><option>Under 50</option><option>50 to 200</option><option>200 to 1,000</option><option>1,000+</option></select></div>
+            <div class="ev-only full"><label for="f-budget">Travel and honorarium <span class="req-star">*</span></label><select id="f-budget" name="budget" required><option value="">Choose one</option><option>Flights + 2 nights covered</option><option>Travel + honorarium</option><option>Community event, no budget</option><option>Not applicable (virtual)</option></select></div>
+            <div class="full"><label for="f-msg">Anything else <span class="req-star">*</span></label><textarea id="f-msg" name="message" rows="4" required minlength="20" maxlength="4000" placeholder="Who's in the room and what should they leave with?"></textarea></div>
             <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="company_url" tabindex="-1" autocomplete="off"></div>
             {site.turnstileSiteKey && <div class="full"><div class="cf-turnstile" data-sitekey={site.turnstileSiteKey}></div></div>}
             <div class="fstatus" id="fstatus" role="status" aria-live="polite"></div>
@@ -132,9 +129,42 @@ const selects = [
 <script>
   const form = document.getElementById('reqform') as HTMLFormElement | null;
   const status = document.getElementById('fstatus');
+  const start = document.getElementById('f-start') as HTMLInputElement | null;
+  const end = document.getElementById('f-end') as HTMLInputElement | null;
+  const kind = document.getElementById('f-kind') as HTMLSelectElement | null;
+  const site = document.getElementById('f-site') as HTMLInputElement | null;
+  const today = new Date().toISOString().slice(0, 10);
+  if (start) start.min = today;
+  if (end) end.min = today;
+  start?.addEventListener('change', () => {
+    if (end && start.value) {
+      end.min = start.value;
+      if (end.value && end.value < start.value) end.value = '';
+    }
+  });
+  // Advisory requests have no event, so the event fields are hidden and not required.
+  const syncKind = () => {
+    const advisory = kind?.value === 'Advisory or consulting';
+    form?.querySelectorAll<HTMLElement>('.ev-only').forEach((box) => {
+      box.hidden = advisory;
+      box.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select').forEach((f) => {
+        if (!f.dataset.req) f.dataset.req = f.required ? '1' : '0';
+        f.required = !advisory && f.dataset.req === '1';
+        f.disabled = advisory;
+      });
+    });
+  };
+  kind?.addEventListener('change', syncKind);
+  syncKind();
+  site?.addEventListener('blur', () => {
+    const v = site.value.trim();
+    if (v && !/^https?:\/\//i.test(v)) site.value = `https://${v}`;
+  });
+
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!status) return;
+    if (!form.reportValidity()) return;
     const btn = form.querySelector<HTMLButtonElement>('button[type=submit]');
     if (btn) btn.disabled = true;
     status.className = 'fstatus';
@@ -150,7 +180,10 @@ const selects = [
     }
     status.textContent = message;
     status.className = `fstatus ${ok ? 'ok' : 'err'}`;
-    if (ok) form.reset();
+    if (ok) {
+      form.reset();
+      syncKind();
+    }
     (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
     if (btn) btn.disabled = false;
     status.scrollIntoView({ block: 'nearest', behavior: 'smooth' });

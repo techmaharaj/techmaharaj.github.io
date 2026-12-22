@@ -5,10 +5,18 @@
 
 const LIMITS = {
   name: 120, email: 200, org: 200, website: 300, kind: 80, topic: 80,
-  dates: 120, format: 40, audience: 40, budget: 80, message: 4000,
+  date_start: 10, date_end: 10, format: 40, audience: 40, budget: 80, message: 4000,
 };
-const REQUIRED = ['name', 'email', 'org'];
-const EMAIL = /^[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]+$/;
+const LABELS = {
+  name: 'your name', email: 'your email', org: 'the event or company', kind: 'what you are looking for',
+  topic: 'a topic', date_start: 'the date', format: 'in person or virtual', audience: 'the expected audience',
+  budget: 'travel and honorarium', message: 'a few lines in "Anything else"',
+};
+const ALWAYS = ['name', 'email', 'org', 'kind', 'topic', 'message'];
+const EVENT = ['date_start', 'format', 'audience', 'budget'];
+const EMAIL = /^[^\s@<>()]+@[^\s@<>()]+\.[A-Za-z]{2,}$/;
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const fmt = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 export async function onRequestPost({ request, env }) {
   const wantsJson = (request.headers.get('accept') || '').includes('application/json');
@@ -53,9 +61,24 @@ export async function onRequestPost({ request, env }) {
     if (v.length > max) return reply(false, `The ${k} field is too long.`);
     clean[k] = v;
   }
-  for (const k of REQUIRED) if (!clean[k]) return reply(false, 'Please fill in your name, email and event or company.');
-  if (!EMAIL.test(clean.email)) return reply(false, 'That email address does not look right.');
-  if (clean.website && !/^https?:\/\/\S+\.\S+/.test(clean.website)) return reply(false, 'The event website should start with https://');
+  const advisory = clean.kind === 'Advisory or consulting';
+  const missing = [...ALWAYS, ...(advisory ? [] : EVENT)].filter((k) => !clean[k]);
+  if (missing.length) return reply(false, `Please add ${missing.map((k) => LABELS[k]).join(', ')}.`);
+  if (!EMAIL.test(clean.email)) return reply(false, 'That email address does not look right. Please check it and send again.');
+  if (clean.message.length < 20) return reply(false, 'Please add a little more in "Anything else": who is in the room and what they should leave with.');
+  if (clean.website && !/^https?:\/\//i.test(clean.website)) clean.website = `https://${clean.website}`;
+  if (clean.website && !/^https?:\/\/[^\s/]+\.[^\s]+/i.test(clean.website)) return reply(false, 'The event website does not look like a web address.');
+  for (const k of ['date_start', 'date_end']) {
+    if (clean[k] && !ISO_DATE.test(clean[k])) return reply(false, 'Please pick the date from the calendar.');
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  if (clean.date_start && clean.date_start < today) return reply(false, 'The date is in the past. Please pick an upcoming date.');
+  if (clean.date_end && clean.date_end < clean.date_start) return reply(false, 'The end date is before the start date.');
+  clean.dates = clean.date_start
+    ? fmt(clean.date_start) + (clean.date_end && clean.date_end !== clean.date_start ? ` to ${fmt(clean.date_end)}` : '')
+    : '';
+  delete clean.date_start;
+  delete clean.date_end;
 
   try {
     const r = await fetch(env.REQUEST_WEBHOOK, {
