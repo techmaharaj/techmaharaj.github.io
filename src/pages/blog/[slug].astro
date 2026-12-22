@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { render, type CollectionEntry } from 'astro:content';
 import { site } from '../../lib/data';
 import { getPosts } from '../../lib/blog';
+import { postLd } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -11,9 +12,10 @@ export async function getStaticPaths() {
 const { post } = Astro.props as { post: CollectionEntry<'blog'> };
 const { Content } = await render(post);
 const d = post.data;
+const jsonLd = postLd(d, new URL(Astro.url.pathname, Astro.site).href, new URL('/og-default.png', Astro.site).href);
 const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<Base title={d.title} description={d.description} ogType="article">
+<Base title={d.title} description={d.description} ogType="article" jsonLd={jsonLd}>
 <div class="wrap">
   <header class="phead">
     <div class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></div>

@@ -1,8 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { site, speaker, talks, inlineMd, wordCount, headshot } from '../../lib/data';
+import { site, speaker, talks, inlineMd, wordCount } from '../../lib/data';
+import { headshotImage } from '../../lib/images';
 
 const id = site.headshotDriveId;
+const shot = await headshotImage(560);
 const download = `https://drive.google.com/uc?export=download&id=${id}`;
 const bios = [
   ['short', 'Short', speaker.bios.short],
@@ -38,7 +40,7 @@ const selects = [
       <div class="block" id="headshots">
         <h2>Headshots</h2>
         <div style="display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start">
-          <div class="shot"><img src={headshot(800)} alt={`${site.person} headshot`} width="560" height="700" loading="lazy" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover"><div class="cap"><span>Headshot · full resolution</span><a href={download}>Download</a></div></div>
+          <div class="shot"><img src={shot.src} alt={`${site.person} headshot`} width={shot.attributes.width} height={shot.attributes.height} loading="lazy" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover"><div class="cap"><span>Headshot · full resolution</span><a href={download}>Download</a></div></div>
           <div>
             <p style="margin:0 0 14px">Use it for event pages, social posts and printed schedules. Cropping is fine; please don't apply filters.</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ink" href={download}>Download headshot</a><a class="btn" href={`https://drive.google.com/file/d/${id}/view`}>Open in Google Drive</a></div>

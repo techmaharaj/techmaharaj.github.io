@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { talkLd } from '../../lib/schema';
 import { talks, relatedTalks, fmtDate, TYPE_LABEL, TOPIC_LABEL, site, type Talk } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -28,9 +29,11 @@ const firstPara = t.abstractParas[0] ?? '';
 const descBase = firstPara
   ? `${site.person} at ${t.event}: ${firstPara}`
   : `${TYPE_LABEL[t.type]} by ${site.person} at ${t.event}, ${fmtDate(t.date)}${t.video ? ', with the recording' : ''}.`;
-const description = descBase.length > 158 ? descBase.slice(0, 155).replace(/\s+\S*$/, '') + '...' : descBase;
+const description0 = descBase.length > 158 ? descBase.slice(0, 155).replace(/\s+\S*$/, '') + '...' : descBase;
+const description = description0;
+const jsonLd = talkLd(t, description, new URL(Astro.url.pathname, Astro.site).href);
 ---
-<Base title={t.title} description={description} image={t.thumbLarge} ogType={t.ytId ? 'video.other' : 'article'}>
+<Base title={t.title} description={description} jsonLd={jsonLd} image={t.thumbLarge} ogType={t.ytId ? 'video.other' : 'article'}>
 <div class="wrap">
   <header class="phead" style="border-bottom:0;padding-bottom:28px">
     <div class="crumbs"><a href="/">Home</a> / <a href="/talks/">Talks</a> / {t.year}</div>

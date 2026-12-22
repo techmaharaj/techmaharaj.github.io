@@ -28,7 +28,9 @@ jobs:
           fi
       - name: Expected pages exist
         run: |
-          for p in index.html talks/index.html talks/the-prompt-layer/index.html articles/index.html speaking/index.html work-with-me/index.html blog/index.html 404.html speaking/bio-short.txt; do
+          for p in index.html talks/index.html talks/the-prompt-layer/index.html articles/index.html speaking/index.html work-with-me/index.html blog/index.html 404.html speaking/bio-short.txt og-default.png rss.xml sitemap-index.xml robots.txt _redirects; do
             test -f "dist/$p" || { echo "::error::missing dist/$p"; exit 1; }
           done
           echo "talk pages: $(ls dist/talks | grep -vc index.html)"
+          grep -c 'application/ld+json' dist/index.html dist/talks/the-prompt-layer/index.html
+          ls -la dist/_astro/*.webp dist/og-default.png

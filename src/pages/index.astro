@@ -1,9 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, talks, ideas, badges, badgeTotal, upcoming, articles, fmtDate, roundDown, talkBySlug, headshot } from '../lib/data';
+import { site, talks, ideas, badges, badgeTotal, upcoming, articles, fmtDate, roundDown, talkBySlug } from '../lib/data';
 import { getPosts } from '../lib/blog';
+import { headshotImage } from '../lib/images';
+import { personLd } from '../lib/schema';
 
 const posts = await getPosts();
+const hero = await headshotImage(720);
+const heroJpg = await headshotImage(800, 'jpg');
+const jsonLd = personLd(new URL(heroJpg.src, Astro.site).href);
 const postSlugs = new Set(posts.map((p) => p.id));
 const hasBlog = posts.length > 0;
 const writing = hasBlog ? { href: '/blog/', label: 'Read the blog' } : { href: '/articles/', label: 'Read my articles' };
@@ -24,7 +29,7 @@ const ideaCards = ideas
 const articleCount = roundDown(articles.length);
 const description = `${site.person} (${site.alternateName}) leads developer relations and content GTM for platform engineering, AI and cloud native. KubeCon India 2025 co-chair, CNCF Ambassador, ${roundDown(talks.length)} talks.`;
 ---
-<Base title={`${site.person} · Developer Relations & Content GTM Leader · ${site.name}`} fullTitle description={description} image={headshot(1200)}>
+<Base title={`${site.person} · Developer Relations & Content GTM Leader · ${site.name}`} fullTitle description={description} jsonLd={jsonLd}>
 <div class="wrap">
   <header class="hero">
     <div class="copy">
@@ -36,7 +41,7 @@ const description = `${site.person} (${site.alternateName}) leads developer rela
       </div>
       <div class="cta"><a class="btn saf" href="/speaking/#request">Invite me to speak</a><a class="btn" href="/work-with-me/">Work with me</a><a class="btn" href={writing.href}>{writing.label}</a></div>
     </div>
-    <div class="pic"><img class="headshot" src={headshot(900)} alt={site.person} width="720" height="900" style="object-fit:cover;display:block"></div>
+    <div class="pic"><img class="headshot" src={hero.src} alt={site.person} width={hero.attributes.width} height={hero.attributes.height} fetchpriority="high" style="object-fit:cover;display:block"></div>
   </header>
   <div class="proof">
     <a class="big" href="/talks/"><b class="num">{roundDown(talks.length)}</b><span>talks, keynotes and webinars since 2023, from KubeCon main stages to community meetups</span><span class="src">See every talk →</span></a>

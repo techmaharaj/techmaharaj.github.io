@@ -1,0 +1,6 @@
+# Old Jekyll URLs
+/blog-posts       /articles/  301
+/blog-posts/      /articles/  301
+/blog-posts.html  /articles/  301
+/talks.html       /talks/     301
+/index.html       /           301
