@@ -289,8 +289,26 @@ async function calendar() {
   await writeGen('events.json', { events });
 }
 
+// ---------- Headshot (Google Drive) ----------
+async function headshot() {
+  log('Headshot');
+  const r = await fetch(`https://lh3.googleusercontent.com/d/${site.headshotDriveId}=w1600`, {
+    headers: { 'User-Agent': UA },
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const buf = Buffer.from(await r.arrayBuffer());
+  const isJpeg = buf[0] === 0xff && buf[1] === 0xd8;
+  if (!isJpeg || buf.length < 20000) throw new Error(`not a JPEG photo (${buf.length} bytes); make sure the Drive file is a JPEG shared with anyone with the link`);
+  const file = path.join(GEN, 'headshot.jpg');
+  const old = await fs.readFile(file).catch(() => null);
+  if (old && old.equals(buf)) return log('  headshot.jpg: unchanged');
+  await fs.writeFile(file, buf);
+  log('  headshot.jpg: updated');
+}
+
 // ---------- run ----------
-for (const [name, fn] of [['YouTube', youtube], ['Sessionize', sessionize], ['Credly', credly], ['Calendar', calendar]]) {
+for (const [name, fn] of [['YouTube', youtube], ['Sessionize', sessionize], ['Credly', credly], ['Calendar', calendar], ['Headshot', headshot]]) {
   try {
     await fn();
   } catch (e) {

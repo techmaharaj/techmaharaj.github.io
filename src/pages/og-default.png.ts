@@ -1,6 +1,8 @@
 // The default share card (1200x630), drawn at build time.
 import sharp from 'sharp';
-import { site, headshot } from '../lib/data';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { site } from '../lib/data';
 
 export async function GET() {
   const serif = "Newsreader, Georgia, 'DejaVu Serif', serif";
@@ -18,9 +20,9 @@ export async function GET() {
 </svg>`;
   const layers: sharp.OverlayOptions[] = [];
   try {
-    const r = await fetch(headshot(800));
-    if (r.ok) {
-      const face = await sharp(Buffer.from(await r.arrayBuffer())).resize(300, 375, { fit: 'cover' }).toBuffer();
+    const file = await fs.readFile(path.join(process.cwd(), 'src/data/generated/headshot.jpg'));
+    {
+      const face = await sharp(file).resize(300, 375, { fit: 'cover', position: 'top' }).toBuffer();
       const framed = await sharp({ create: { width: 308, height: 383, channels: 3, background: '#18150f' } })
         .composite([{ input: face, left: 4, top: 4 }])
         .png()
