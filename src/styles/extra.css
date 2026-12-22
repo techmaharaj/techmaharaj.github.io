@@ -62,3 +62,33 @@ nav.top{padding:18px 0}
 @media (max-width:900px){
   .hero .pic{height:min(70vw,420px)}
 }
+
+/* Phones. The mockup's only breakpoint is 900px, which leaves two columns on a phone. */
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  nav.top{flex-direction:column;align-items:flex-start}
+  nav.top ul{gap:6px 16px}
+  .hero .copy{padding:26px 20px}
+  .hero h1{font-size:2.9rem}
+  .hero .cta .btn{flex:1 1 auto;text-align:center}
+  .proof{grid-template-columns:1fr 1fr!important}
+  .proof a.big{grid-column:1/-1}
+  .proof a+a{border-left:0}
+  .proof a:nth-child(n+2){border-top:1px solid var(--rule)}
+  .proof a:nth-child(3){border-left:1px solid var(--rule)}
+  .doors,.ideas,.reqs,.stats{grid-template-columns:1fr}
+  .idea{padding:22px 0 0}
+  .door{min-height:0}
+  h2{font-size:2rem}
+  .sec{padding:52px 0}
+  .phead{padding:40px 0 28px}
+  .phead h1{font-size:2.4rem!important}
+  .trow{grid-template-columns:96px 1fr;gap:14px}.trow img,.norec{width:96px!important}
+  .tdetail{gap:32px;padding:32px 0 52px}
+  .aside{position:static}
+  .ctabox{padding:24px}
+  .ctabox h3{font-size:1.6rem}
+  .cal li{grid-template-columns:90px 1fr}
+  .bio header{flex-wrap:wrap;gap:8px}
+  footer.site ul{flex-wrap:wrap;gap:12px 18px}
+}

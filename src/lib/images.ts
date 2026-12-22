@@ -8,3 +8,8 @@ export { headshotSrc };
 export async function headshotImage(width: number, format: 'webp' | 'jpg' = 'webp') {
   return getImage({ src: headshotSrc, width, format });
 }
+
+/** Responsive headshot: several widths, lighter compression, for <img srcset>. */
+export async function headshotResponsive(widths: number[], quality = 62) {
+  return getImage({ src: headshotSrc, widths, width: Math.max(...widths), format: 'webp', quality });
+}
