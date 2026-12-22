@@ -1,6 +1,13 @@
 {
  "events": [
   {
+   "start": "2027-01-12T18:00:00Z",
+   "end": "2027-01-12T19:00:00Z",
+   "url": "https://www.improving.com/events/2027/01/five-signals-nobody-owns/",
+   "note": "Improving Go Together webinar:  https://wwwimproving",
+   "title": "Five Signals Nobody Owns"
+  },
+  {
    "start": "2027-03-15T09:40:00Z",
    "end": "2027-03-15T10:05:00Z",
    "note": "09:40-10:05 CET. CNCF-hosted co-located: Open Sovereign AI + Cloud Day.",
@@ -29,5 +36,5 @@
    "title": "KubeCon EU 2027: Escape Velocity (talk)"
   }
  ],
- "fetched": "2026-12-22T10:09:17.941Z"
+ "fetched": "2026-12-22T10:12:10.795Z"
 }
