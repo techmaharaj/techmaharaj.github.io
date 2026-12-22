@@ -45,3 +45,20 @@ button[disabled]{opacity:.6;cursor:wait}
   #request>div{grid-template-columns:1fr!important}
   .kitgrid .block>div[style*="grid-template-columns"]{grid-template-columns:1fr!important}
 }
+
+/* Home hero: photo, text, buttons and the proof strip all fit in the first screen (he asked, 2026-12-22).
+   The photo fills the orange panel, so the text column sets the hero's height. Sizes scale with screen height. */
+nav.top{padding:18px 0}
+.hero{margin-top:20px}
+.hero .copy{justify-content:flex-start;gap:clamp(16px,3vh,28px);padding:clamp(24px,4.5vh,48px) clamp(28px,4vw,52px)}
+.hero h1{font-size:clamp(3rem,8.2vh,5rem);margin-top:10px}
+.hero .role{font-size:clamp(1.1rem,2.7vh,1.4rem);margin-top:clamp(10px,1.8vh,22px)}
+.hero .lede{margin-top:clamp(8px,1.6vh,18px)}
+.hero .pic{padding:0;position:relative;overflow:hidden}
+.hero .pic .headshot{position:absolute;top:clamp(20px,3.5vh,32px);left:clamp(20px,3.5vh,32px);width:calc(100% - 2 * clamp(20px,3.5vh,32px));height:calc(100% - 2 * clamp(20px,3.5vh,32px));aspect-ratio:auto;object-position:50% 22%}
+.proof a{padding:clamp(12px,2vh,20px) 22px}
+.proof a.big b.num{font-size:clamp(2.8rem,6.5vh,4.6rem)}
+.proof .role{margin-bottom:6px}
+@media (max-width:900px){
+  .hero .pic{height:min(70vw,420px)}
+}
