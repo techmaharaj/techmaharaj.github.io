@@ -261,7 +261,10 @@ function parseIcs(text) {
       else if (key === 'DESCRIPTION') {
         const d = un(val).replace(/<[^>]+>/g, ' ');
         cur.url ??= d.match(/https?:\/\/\S+/)?.[0];
-        const note = d.split('\n').map((x) => x.trim()).find((x) => x && !/^https?:\/\//.test(x));
+        const note = d
+          .split('\n')
+          .map((x) => x.trim().replace(/^Session \d+\.\s*/i, ''))
+          .find((x) => x && !/^https?:\/\//.test(x));
         if (note) cur.note = note.slice(0, 120);
       } else if (key === 'TRANSP' && val === 'TRANSPARENT') cur.transparent = true;
     }
