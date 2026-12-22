@@ -3,31 +3,31 @@
   {
    "start": "2027-03-15T09:40:00Z",
    "end": "2027-03-15T10:05:00Z",
-   "note": "09:40-10:05 CET. CNCF-hosted co-located: Open Sovereign AI + Cloud Day. With Cortney Nickerson. Placeholder - deck TBD.",
+   "note": "09:40-10:05 CET. CNCF-hosted co-located: Open Sovereign AI + Cloud Day.",
    "location": "Room I, Fira Barcelona",
    "title": "KubeCon EU 2027: Please Locate Your Nearest Exit (co-located talk)"
   },
   {
    "start": "2027-03-15T13:15:00Z",
    "end": "2027-03-15T13:50:00Z",
-   "note": "13:15-13:50 CET. Agentics Day: MCP + Agents. Placeholder - deck TBD.",
+   "note": "13:15-13:50 CET. Agentics Day: MCP + Agents.",
    "location": "Room A1, Fira Barcelona",
    "title": "KubeCon EU 2027: Sandboxed and Still Leaking? (co-located talk)"
   },
   {
    "start": "2027-03-16T16:10:00Z",
    "end": "2027-03-16T16:40:00Z",
-   "note": "17:10-17:40 CET. Track: Data Processing + Storage. Placeholder - deck TBD.",
+   "note": "17:10-17:40 CET. Track: Data Processing + Storage.",
    "location": "Hall 8.0, Level 0, Fira Barcelona",
    "title": "KubeCon EU 2027: Never on the Primary (talk)"
   },
   {
    "start": "2027-03-18T10:30:00Z",
    "end": "2027-03-18T11:00:00Z",
-   "note": "11:30-12:00 CET. Track: Platform Engineering: DevEx + IDPs. Placeholder - deck TBD.",
+   "note": "11:30-12:00 CET. Track: Platform Engineering: DevEx + IDPs.",
    "location": "Hall 8.0, Level 0, Fira Barcelona",
    "title": "KubeCon EU 2027: Escape Velocity (talk)"
   }
  ],
- "fetched": "2026-12-22T10:07:23.129Z"
+ "fetched": "2026-12-22T10:09:17.941Z"
 }
