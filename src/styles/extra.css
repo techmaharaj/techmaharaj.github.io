@@ -101,3 +101,38 @@ nav.top{padding:18px 0}
 .req-star{color:#b3261e}
 form.req input:user-invalid,form.req select:user-invalid,form.req textarea:user-invalid{border-color:#b3261e;background:#fdf1ee}
 form.req [hidden]{display:none}
+
+/* cards and modals (speaker kit) */
+.cards{display:grid;gap:16px}
+.cards.two{grid-template-columns:1fr 1fr}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.card{display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--ink);padding:20px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink);outline:none}
+.card.static{cursor:default}.card.static:hover{transform:none;box-shadow:none}
+.card h3{font-size:1.3rem;line-height:1.2;margin:0}
+.card p{margin:0;color:#433c33;font-size:.95rem}
+.card .meta b{color:var(--ink);font-weight:600}
+.card .more{margin-top:auto;font-weight:700;font-size:.88rem;border-bottom:3px solid var(--saffron);align-self:flex-start}
+.card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.headrow{display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:center;margin-top:22px}
+.headrow img{width:140px;height:140px;object-fit:cover;object-position:50% 22%;border:2px solid var(--ink);display:block}
+dialog.modal{width:min(680px,92vw);max-height:86vh;padding:0;border:2px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:8px 8px 0 var(--ink)}
+dialog.modal::backdrop{background:rgba(24,21,15,.55)}
+dialog.modal[open]{display:flex;flex-direction:column}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 24px 10px}
+.mhead h2{font-size:1.7rem;line-height:1.15;margin:0}
+.mclose{font-size:1.8rem;line-height:1;background:none;border:0;cursor:pointer;color:var(--ink);padding:0 4px}
+.mbody{padding:0 24px;overflow-y:auto}
+.mbody h3{font-size:1.2rem;margin:20px 0 8px}
+.mbody ul{padding-left:20px;margin:0}.mbody li{margin-bottom:6px}
+.mfoot{display:flex;gap:10px;flex-wrap:wrap;padding:16px 24px 22px;border-top:1px solid var(--rule);margin-top:16px}
+
+/* home: calendar list scrolls, about four events in view */
+.cal.scroll{overflow-y:auto;max-height:30rem;padding-right:8px;scroll-snap-type:y proximity}
+.cal.scroll li{scroll-snap-align:start}
+.ctabox form.req{margin-top:18px;gap:12px}
+.ctabox form.req input,.ctabox form.req select,.ctabox form.req textarea{background:#fffdf8}
+
+@media (max-width:900px){
+  .cards.two,.cards.three{grid-template-columns:1fr}
+}

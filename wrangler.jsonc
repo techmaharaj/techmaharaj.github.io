@@ -12,5 +12,8 @@
     "html_handling": "auto-trailing-slash",
     "run_worker_first": ["/api/*"]
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Preview builds (non-production branches) run "wrangler preview", which needs this block.
+  // Left empty on purpose: the form's settings are secrets in the dashboard, never in this public repo.
+  "previews": {}
 }

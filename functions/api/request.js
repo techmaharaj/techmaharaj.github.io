@@ -5,7 +5,7 @@
 
 const LIMITS = {
   name: 120, email: 200, org: 200, website: 300, kind: 80, topic: 80,
-  date_start: 10, date_end: 10, format: 40, audience: 40, budget: 80, message: 4000,
+  date_start: 10, date_end: 10, format: 40, audience: 40, budget: 80, message: 4000, variant: 10,
 };
 const LABELS = {
   name: 'your name', email: 'your email', org: 'the event or company', kind: 'what you are looking for',
@@ -62,7 +62,10 @@ export async function onRequestPost({ request, env }) {
     clean[k] = v;
   }
   const advisory = clean.kind === 'Advisory or consulting';
-  const missing = [...ALWAYS, ...(advisory ? [] : EVENT)].filter((k) => !clean[k]);
+  // The short form on the home page only asks for the date out of the event details.
+  const eventFields = clean.variant === 'quick' ? ['date_start'] : EVENT;
+  const missing = [...ALWAYS, ...(advisory ? [] : eventFields)].filter((k) => !clean[k]);
+  delete clean.variant;
   if (missing.length) return reply(false, `Please add ${missing.map((k) => LABELS[k]).join(', ')}.`);
   if (!EMAIL.test(clean.email)) return reply(false, 'That email address does not look right. Please check it and send again.');
   if (clean.message.length < 20) return reply(false, 'Please add a little more in "Anything else": who is in the room and what they should leave with.');

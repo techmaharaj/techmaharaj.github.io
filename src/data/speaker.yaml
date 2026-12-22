@@ -23,27 +23,6 @@ bios:
     governance for Testkube, CNCF and The New Stack, and has been blogging since 2012. He holds a B.Tech in
     Computer Science and a PGDM in Marketing, and lives in Hyderabad.
 formats: "Formats: keynote (20 to 30 min), session (25 to 40 min), workshop, panel, fireside chat, podcast."
-stages:
-  - KubeCon + CloudNativeCon North America
-  - KubeCon + CloudNativeCon Europe
-  - KubeCon + CloudNativeCon India
-  - Platform Engineering Day
-  - Open Source SecurityCon
-  - Cloud Native University
-  - PlatformCon
-  - Cloud Native Rejekts
-  - DevOpsDays Kerala
-  - CloudXAI Summit
-  - KCD New York
-  - KCD Sri Lanka
-  - KCD Gujarat
-  - KCD New Delhi
-  - KCD Bengaluru
-  - KCD Chennai
-  - KCD Kerala
-  - KCD Hyderabad
-  - KCD Pakistan
-  - BrightTALK and Packt webinars
 logistics:
   - label: Based in
     text: Hyderabad, India (IST, UTC+5:30)
