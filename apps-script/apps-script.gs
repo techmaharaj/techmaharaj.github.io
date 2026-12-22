@@ -1,15 +1,17 @@
 /**
  * Speaking requests for techmaharaj.in
  *
- * Setup (once):
- * 1. Open the "Speaking requests" Google Sheet, then Extensions > Apps Script.
+ * Setup (once), as a standalone Apps Script project (script.google.com > New project):
+ * 1. Check the account in the top-right corner of the Apps Script editor. Requests are emailed to
+ *    that account, confirmations are sent from it, and the Sheet must be in its Drive.
  * 2. Replace everything in Code.gs with this file and save.
- * 3. Project Settings (gear icon) > Script properties > Add script property:
- *      REQUEST_TOKEN = the same random value you put in Cloudflare Pages as REQUEST_TOKEN
+ * 3. Project Settings (gear icon) > Script properties > add two properties:
+ *      SHEET_ID      = the long ID in your Sheet's URL: docs.google.com/spreadsheets/d/<SHEET_ID>/edit
+ *      REQUEST_TOKEN = the same random value you put in the Cloudflare Worker as REQUEST_TOKEN
  * 4. Run the function `setup` once from the editor and accept the permissions it asks for
- *    (Sheets and sending email as you). It adds the header row.
+ *    (Sheets and sending email as you). It adds a "Requests" tab with a header row.
  * 5. Deploy > New deployment > type Web app. Execute as: Me. Who has access: Anyone.
- *    Copy the web app URL (ends in /exec) into Cloudflare Pages as REQUEST_WEBHOOK.
+ *    Copy the web app URL (ends in /exec) into the Cloudflare Worker as the secret REQUEST_WEBHOOK.
  *
  * After editing this file later: Deploy > Manage deployments > edit > Version: New version,
  * so the same URL keeps working.
@@ -55,7 +57,9 @@ function doPost(e) {
 }
 
 function sheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+  var ss = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw new Error('Set the SHEET_ID script property to your Sheet\'s ID');
   var sh = ss.getSheetByName(SHEET) || ss.insertSheet(SHEET);
   if (sh.getLastRow() === 0) {
     var head = ['Received'];
