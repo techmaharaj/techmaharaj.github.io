@@ -1,0 +1,103 @@
+/* Additions to the v2 mockup CSS (site.css is ported unchanged). */
+.src-tag{display:inline-block;font-family:"Schibsted Grotesk",sans-serif;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2f7a45;background:#e3f2e6;border-radius:3px;padding:1px 6px;margin-left:8px;vertical-align:middle}
+.res{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.res a{display:flex;justify-content:space-between;align-items:center;border:2px solid var(--ink);padding:14px 18px;text-decoration:none;font-weight:600;background:var(--card)}
+.res a:hover{background:var(--saffron-soft)}
+.res small{font-weight:400;color:var(--muted)}
+.norec{width:150px;aspect-ratio:16/9;background:var(--saffron-soft);border-radius:3px;display:grid;place-items:center;font-size:.75rem;color:#8a4a00}
+.video iframe{width:100%;height:100%;border:0;display:block}
+.video{display:block}
+.empty{color:var(--muted);font-style:italic}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:var(--paper);padding:8px 14px;z-index:9}
+
+/* articles */
+.arow{display:grid;grid-template-columns:1fr 220px 110px;gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
+.arow a{font-family:"Newsreader",serif;font-size:1.15rem;line-height:1.3;text-decoration:none}
+.arow a:hover{color:var(--saffron)}
+.arow .d{text-align:right}
+
+/* blog */
+.post{padding:48px 0 76px}
+.post .prose{margin:0 auto}
+.prose pre{background:var(--deep);color:var(--deep-text);padding:16px;border-radius:4px;overflow:auto;font-size:.85rem}
+.prose code{font-size:.92em}
+.prose img{border:2px solid var(--ink)}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{padding:22px 0;border-bottom:1px solid var(--rule)}
+.plist a{font-family:"Newsreader",serif;font-size:1.6rem;line-height:1.2;text-decoration:none}
+.plist a:hover{color:var(--saffron)}
+.plist p{margin:6px 0 0;color:#433c33}
+
+/* form */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fstatus{grid-column:1/-1;padding:14px 16px;border:2px solid var(--ink);display:none}
+.fstatus.ok{display:block;background:#e3f2e6}
+.fstatus.err{display:block;background:#fde2dc}
+button[disabled]{opacity:.6;cursor:wait}
+
+@media (max-width:900px){
+  nav.top{flex-wrap:wrap;gap:12px}
+  nav.top ul{gap:16px;flex-wrap:wrap;font-size:.9rem}
+  .arow{grid-template-columns:1fr}.arow .d{text-align:left}
+  .phead h1{font-size:2.8rem}
+  form.req{grid-template-columns:1fr}
+  #request>div{grid-template-columns:1fr!important}
+  .kitgrid .block>div[style*="grid-template-columns"]{grid-template-columns:1fr!important}
+}
+
+/* Home hero: photo, text, buttons and the proof strip all fit in the first screen (he asked, 2026-12-22).
+   The photo fills the orange panel, so the text column sets the hero's height. Sizes scale with screen height. */
+nav.top{padding:18px 0}
+.hero{margin-top:20px}
+.hero .copy{justify-content:flex-start;gap:clamp(16px,3vh,28px);padding:clamp(24px,4.5vh,48px) clamp(28px,4vw,52px)}
+.hero h1{font-size:clamp(3rem,8.2vh,5rem);margin-top:10px}
+.hero .role{font-size:clamp(1.1rem,2.7vh,1.4rem);margin-top:clamp(10px,1.8vh,22px)}
+.hero .lede{margin-top:clamp(8px,1.6vh,18px)}
+.hero .pic{padding:0;position:relative;overflow:hidden}
+.hero .pic .headshot{position:absolute;top:clamp(20px,3.5vh,32px);left:clamp(20px,3.5vh,32px);width:calc(100% - 2 * clamp(20px,3.5vh,32px));height:calc(100% - 2 * clamp(20px,3.5vh,32px));aspect-ratio:auto;object-position:50% 22%}
+.proof a{padding:clamp(12px,2vh,20px) 22px}
+.proof a.big b.num{font-size:clamp(2.8rem,6.5vh,4.6rem)}
+.proof .role{margin-bottom:6px}
+@media (max-width:900px){
+  .hero .pic{height:min(70vw,420px)}
+}
+
+/* Phones. The mockup's only breakpoint is 900px, which leaves two columns on a phone. */
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  nav.top{flex-direction:column;align-items:flex-start}
+  nav.top ul{gap:6px 16px}
+  .hero .copy{padding:26px 20px}
+  .hero h1{font-size:2.9rem}
+  .hero .cta .btn{flex:1 1 auto;text-align:center}
+  .proof{grid-template-columns:1fr 1fr!important}
+  .proof a.big{grid-column:1/-1}
+  .proof a+a{border-left:0}
+  .proof a:nth-child(n+2){border-top:1px solid var(--rule)}
+  .proof a:nth-child(3){border-left:1px solid var(--rule)}
+  .doors,.ideas,.reqs,.stats{grid-template-columns:1fr}
+  .idea{padding:22px 0 0}
+  .door{min-height:0}
+  h2{font-size:2rem}
+  .sec{padding:52px 0}
+  .phead{padding:40px 0 28px}
+  .phead h1{font-size:2.4rem!important}
+  .trow{grid-template-columns:96px 1fr;gap:14px}.trow img,.norec{width:96px!important}
+  .tdetail{gap:32px;padding:32px 0 52px}
+  .aside{position:static}
+  .ctabox{padding:24px}
+  .ctabox h3{font-size:1.6rem}
+  .cal li{grid-template-columns:90px 1fr}
+  .bio header{flex-wrap:wrap;gap:8px}
+  footer.site ul{flex-wrap:wrap;gap:12px 18px}
+}
+
+/* speaker kit: past stages in two columns */
+.stages{columns:2;column-gap:40px;margin:0;padding-left:20px;font-family:"Newsreader",serif;font-size:1.15rem;line-height:1.5}
+.stages li{break-inside:avoid;margin-bottom:6px}
+
+/* request form validation */
+.req-star{color:#b3261e}
+form.req input:user-invalid,form.req select:user-invalid,form.req textarea:user-invalid{border-color:#b3261e;background:#fdf1ee}
+form.req [hidden]{display:none}

@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import TalkRow from '../../components/TalkRow.astro';
+import { talks, talksByYear, TALK_TYPES, TYPE_PLURAL, topics, site } from '../../lib/data';
+
+const count = (t: string) => talks.filter((x) => x.type === t).length;
+const present = TALK_TYPES.filter((t) => count(t) > 0);
+const stats: [number, string][] = [
+  [talks.length, 'talks, keynotes, panels and webinars'],
+  [count('keynote'), 'keynotes'],
+  [count('webinar'), 'webinars'],
+  [count('panel'), 'panels'],
+];
+---
+<Base title={`Talks, keynotes and webinars · ${site.person}`} description={`All ${talks.length} talks, keynotes, panels and webinars by ${site.person}: platform engineering, AI governance on Kubernetes and developer experience, with recordings and abstracts.`}>
+<div class="wrap">
+  <header class="phead">
+    <div class="crumbs"><a href="/">Home</a> / Talks</div>
+    <h1>Talks, keynotes <em class="serif" style="color:var(--saffron)">and webinars</em></h1>
+    <p>Platform engineering, AI governance on Kubernetes and developer experience, from KubeCon main stages to community meetups. Every talk has its own page with the recording and abstract.</p>
+  </header>
+
+  <div class="stats">
+    {stats.map(([n, label]) => <div><b>{n}</b><span>{label}</span></div>)}
+  </div>
+
+  <div class="filters" id="filters" style="margin-bottom:10px">
+    <button class="chip on" data-f="all">All formats</button>
+    {present.map((t) => <button class="chip" data-f={t}>{TYPE_PLURAL[t]}</button>)}
+  </div>
+  <div class="filters" id="tfilters" style="margin-top:0">
+    <button class="chip on" data-t="all">All topics</button>
+    {topics.map((t) => <button class="chip" data-t={t.slug}>{t.label}</button>)}
+  </div>
+  <p class="meta" id="topiclink" style="margin:-12px 0 8px;min-height:1.4em"></p>
+
+  <div id="list">
+    {talksByYear().map(([year, list]) => (
+      <Fragment>
+        <h2 class="year">{year}</h2>
+        {list.map((t) => <TalkRow talk={t} />)}
+      </Fragment>
+    ))}
+  </div>
+
+  <section class="sec">
+    <div class="ctabox">
+      <h3>Want one of these at your event?</h3>
+      <p style="margin:0;color:#433c33">Most talks can be adapted for a keynote, a meetup or an internal session.</p>
+      <div class="row"><a class="btn ink" href="/speaking/#request">Send a request</a><a class="btn" href="/speaking/">Speaker kit</a></div>
+    </div>
+  </section>
+</div>
+<script define:vars={{ topicNames: Object.fromEntries(topics.map((t) => [t.slug, t.label])) }}>
+  let f = 'all';
+  let topic = 'all';
+  const apply = () => {
+    document.querySelectorAll('#filters .chip').forEach((c) => c.classList.toggle('on', c.dataset.f === f));
+    document.querySelectorAll('#tfilters .chip').forEach((c) => c.classList.toggle('on', c.dataset.t === topic));
+    const link = document.getElementById('topiclink');
+    if (link) link.innerHTML = topic === 'all' ? '' : `More on this topic: <a href="/speaking/${topic}/">${topicNames[topic]} talks and how to book one</a>`;
+    document.querySelectorAll('.trow').forEach((r) => {
+      const okType = f === 'all' || r.dataset.type === f;
+      const okTopic = topic === 'all' || (r.dataset.topics || '').split(' ').includes(topic);
+      r.style.display = okType && okTopic ? '' : 'none';
+    });
+    document.querySelectorAll('.year').forEach((y) => {
+      let n = y.nextElementSibling;
+      let any = false;
+      while (n && !n.classList.contains('year')) {
+        if (n.style.display !== 'none') any = true;
+        n = n.nextElementSibling;
+      }
+      y.style.display = any ? '' : 'none';
+    });
+  };
+  document.getElementById('filters')?.addEventListener('click', (e) => {
+    const b = e.target.closest('.chip');
+    if (b) { f = b.dataset.f; apply(); }
+  });
+  document.getElementById('tfilters')?.addEventListener('click', (e) => {
+    const b = e.target.closest('.chip');
+    if (b) { topic = b.dataset.t; apply(); }
+  });
+</script>
+</Base>

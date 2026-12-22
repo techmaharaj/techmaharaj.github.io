@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { articles, fmtDate, site } from '../lib/data';
+
+const groups = new Map<string, typeof articles>();
+for (const a of articles) {
+  const k = a.date ? a.date.slice(0, 4) : 'Earlier';
+  groups.set(k, [...(groups.get(k) ?? []), a]);
+}
+const ordered = [...groups.entries()].sort((a, b) => (a[0] === 'Earlier' ? 1 : b[0] === 'Earlier' ? -1 : b[0].localeCompare(a[0])));
+const pubs = [...new Set(articles.map((a) => a.publication.replace(/ \(.*\)$/, '')))];
+const named = ['Testkube', 'Improving', 'CNCF', 'The New Stack'].filter((p) => pubs.some((x) => x.startsWith(p)));
+---
+<Base title={`Articles · ${site.person}`} description={`${articles.length} articles by ${site.person} on platform engineering, Kubernetes testing, AI agents and cloud native security, published on ${named.join(', ')} and others.`}>
+<div class="wrap">
+  <header class="phead">
+    <div class="crumbs"><a href="/">Home</a> / Articles</div>
+    <h1>Articles <em class="serif" style="color:var(--saffron)">elsewhere</em></h1>
+    <p>Writing I've published on other sites: {named.join(', ')}, and the blogs of the open source projects I've worked on. My own posts live on the <a href="/blog/">blog</a>.</p>
+  </header>
+
+  <div class="stats">
+    <div><b>{articles.length}</b><span>articles</span></div>
+    <div><b>{pubs.length}</b><span>publications</span></div>
+  </div>
+
+  {ordered.map(([year, list]) => (
+    <Fragment>
+      <h2 class="year">{year}</h2>
+      {list.map((a) => (
+        <div class="arow"><a href={a.url}>{a.title}</a><span class="meta">{a.publication}</span><span class="meta d">{a.date && a.date.length > 4 ? fmtDate(a.date) : ''}</span></div>
+      ))}
+    </Fragment>
+  ))}
+  <div style="height:60px"></div>
+</div>
+</Base>

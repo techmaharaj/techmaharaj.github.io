@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import { about, md, site } from '../lib/data';
+import { headshotResponsive, headshotImage } from '../lib/images';
+import { personLd } from '../lib/schema';
+
+const shot = await headshotResponsive([280, 560]);
+const jpg = await headshotImage(800, 'jpg');
+const person = personLd(new URL(jpg.src, Astro.site).href)[0];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  mainEntity: { ...person, '@context': undefined, email: 'mailto:sharma.atulpriya@gmail.com' },
+};
+---
+<Base title={`About ${site.person} · Principal Developer Advocate`} description={`${site.person} (Maharaj) is a Principal Developer Advocate at Improving, CNCF Ambassador and KubeCon India 2025 co-chair. Career, community roles and how to get in touch.`} ogType="profile" jsonLd={jsonLd}>
+<div class="wrap">
+  <header class="phead">
+    <div class="crumbs"><a href="/">Home</a> / About</div>
+    <h1>About <em class="serif" style="color:var(--saffron)">Atulpriya Sharma</em></h1>
+  </header>
+
+  <div class="kitgrid" style="grid-template-columns:280px 1fr">
+    <div style="align-self:start">
+      <img src={shot.src} srcset={shot.srcSet.attribute} sizes="(max-width: 900px) 92vw, 280px" alt={site.person} width={shot.attributes.width} height={shot.attributes.height} loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 22%;border:2px solid var(--ink)">
+      <p class="meta" style="margin-top:12px">{site.jobTitle}, {site.employer}<br>{site.location}</p>
+      <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn sm ink" href="/speaking/#request">Send a request</a><a class="btn sm" href={site.links.linkedin}>LinkedIn</a></p>
+    </div>
+    <article class="prose" style="max-width:42em">
+      <p style="font-family:'Newsreader',serif;font-size:1.4rem;line-height:1.45;margin-top:0" set:html={md(about.intro)} />
+      {about.now.map((p) => <p set:html={md(p)} />)}
+
+      <h2>How I got here</h2>
+      {about.timeline.map((t) => (
+        <div style="border-left:4px solid var(--saffron);padding:2px 0 2px 18px;margin:0 0 22px">
+          <div class="meta">{t.when}</div>
+          <h3 style="margin:2px 0 4px;font-size:1.35rem">{t.where} · <span style="font-weight:400">{t.role}</span></h3>
+          <p style="margin:0" set:html={md(t.text)} />
+        </div>
+      ))}
+
+      <h2>In the community</h2>
+      <ul>{about.community.map((c) => <li set:html={md(c)} />)}</ul>
+
+      <h2>Education</h2>
+      <p set:html={md(about.education)} />
+
+      <h2>Off the clock</h2>
+      <p set:html={md(about.offline)} />
+
+      <h2>Get in touch</h2>
+      <p set:html={md(about.contact)} />
+    </article>
+  </div>
+</div>
+</Base>

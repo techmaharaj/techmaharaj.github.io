@@ -1,0 +1,14 @@
+# Cards in "Ideas I keep coming back to" on the home page.
+# post: a blog post slug (src/content/blog/<slug>.md). Used when that post exists.
+# talk: a talk slug (/talks/<slug>/). Used when there is no post.
+# A card with neither stays hidden, so it appears the day its post is published.
+- title: Abstraction debt
+  text: Every platform abstraction saves time until it doesn't. How to tell when you're paying interest on one.
+  post: abstraction-debt
+  talk: platform-abstractions-an-asset-or-liability
+- title: The prompt layer
+  text: Prompts, skills and agent instructions are platform surface now. Someone on the platform team has to own them.
+  talk: the-prompt-layer
+- title: Throughput inflation
+  text: When agent activity makes platform adoption look healthier than it is, and what to measure instead.
+  post: throughput-inflation

@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, talks, ideas, badges, badgeTotal, upcoming, articles, fmtDate, roundDown, talkBySlug, pcCount } from '../lib/data';
+import { getPosts } from '../lib/blog';
+import { headshotImage, headshotResponsive } from '../lib/images';
+import { personLd } from '../lib/schema';
+
+const posts = await getPosts();
+const hero = await headshotResponsive([360, 540, 760]);
+const heroJpg = await headshotImage(800, 'jpg');
+const jsonLd = personLd(new URL(heroJpg.src, Astro.site).href);
+const postSlugs = new Set(posts.map((p) => p.id));
+const hasBlog = posts.length > 0;
+const writing = hasBlog ? { href: '/blog/', label: 'Read the blog' } : { href: '/articles/', label: 'Read my articles' };
+
+const highlighted = talks.filter((t) => t.highlight);
+const picks = (highlighted.length ? highlighted : talks.filter((t) => t.ytId)).slice(0, 5);
+const [feature, ...rest] = picks;
+
+const ideaCards = ideas
+  .map((i) => {
+    if (i.post && postSlugs.has(i.post)) return { ...i, href: `/blog/${i.post}/`, cta: 'Read the post' };
+    const t = i.talk ? talkBySlug(i.talk) : undefined;
+    if (t) return { ...i, href: `/talks/${t.slug}/`, cta: 'Watch the talk' };
+    return null;
+  })
+  .filter((x) => x !== null);
+
+const articleCount = roundDown(articles.length);
+const description = `${site.person} (${site.alternateName}) leads developer relations and content GTM for platform engineering, AI and cloud native. KubeCon India 2025 co-chair, CNCF Ambassador, ${roundDown(talks.length)} talks.`;
+---
+<Base title={`${site.person} · Developer Relations & Content GTM Leader · ${site.name}`} fullTitle description={description} jsonLd={jsonLd}>
+<div class="wrap">
+  <header class="hero">
+    <div class="copy">
+      <div>
+        <div class="kicker">Developer Relations · Content GTM · Speaker</div>
+        <h1>Atulpriya<br>Sharma</h1>
+        <p class="role">I make platforms and AI tooling <em>easy to explain</em>, easy to adopt, and worth talking about.</p>
+        <p class="lede">Maharaj to most of the cloud native community. I lead developer relations at Improving, write about platform engineering and how platforms should govern AI agents, and spend a lot of the year on conference stages.</p>
+      </div>
+      <div class="cta"><a class="btn saf" href="/speaking/#request">Invite me to speak</a><a class="btn" href="/work-with-me/">Work with me</a><a class="btn" href={writing.href}>{writing.label}</a></div>
+    </div>
+    <div class="pic"><img class="headshot" src={hero.src} srcset={hero.srcSet.attribute} sizes="(max-width: 900px) 92vw, 380px" alt={site.person} width={hero.attributes.width} height={hero.attributes.height} fetchpriority="high" decoding="async" style="object-fit:cover;display:block"></div>
+  </header>
+  <div class="proof">
+    <a class="big" href="/talks/"><b class="num">{roundDown(talks.length)}</b><span>talks, keynotes and webinars since 2023, from KubeCon main stages to community meetups</span><span class="src">See every talk →</span></a>
+    <a href="https://www.cncf.io/announcements/2025/05/07/cncf-announces-speakers-and-sessions-for-kubecon-cloudnativecon-india/"><span class="role">Co-chair</span><b>KubeCon + CloudNativeCon India 2025</b><span class="src">CNCF announcement ↗</span></a>
+    <a href="https://cnpe.netlify.app"><span class="role">Co-chair</span><b>CNCF Platform Engineering TCG</b><span class="src">TCG site ↗</span></a>
+    <a href="https://www.cncf.io/people/ambassadors/?p=atulpriya-sharma"><span class="role">Ambassador</span><b>CNCF, since 2023</b><span class="src">cncf.io ↗</span></a>
+  </div>
+  <p class="meta" style="margin:12px 0 0">Organiser, Cloud Native Hyderabad (4,000+ members) · {pcCount} CNCF program committees · <a href="/about/">More about me →</a></p>
+</div>
+
+<div class="wrap">
+  <section class="sec">
+    <div class="sec-head"><h2>How I can <em>help</em></h2></div>
+    <div class="doors">
+      <div class="door"><div><div class="n">01 · Teams</div><h3>Developer relations and content GTM</h3><p>DevRel programs, launch content and the technical story that gets an infrastructure or AI product picked up by the right community.</p></div><a href="/work-with-me/">How I work</a></div>
+      <div class="door"><div><div class="n">02 · Organisers</div><h3>Keynotes, talks and panels</h3><p>Platform engineering, governing AI agents on Kubernetes, developer experience. Bios, headshots and recordings ready to download.</p></div><a href="/speaking/">Speaker kit</a></div>
+      <div class="door"><div><div class="n">03 · Content</div><h3>Content creation and strategy</h3><p>Technical content developers read and share, and the plan behind it. I've been writing since 2012, with {articleCount} articles on Testkube, Improving, CNCF and The New Stack.</p></div><a href="/speaking/content-creation/">How I approach content</a></div>
+    </div>
+  </section>
+</div>
+
+{feature && (
+<section class="band sec">
+  <div class="wrap">
+    <div class="sec-head"><h2>On stage <em>lately</em></h2><a href="/talks/">All talks →</a></div>
+    <div class="talkgrid">
+      <a class="feature" href={`/talks/${feature.slug}/`}>
+        {feature.thumbLarge && <img src={feature.thumbLarge} alt={`${site.person} presenting ${feature.shortTitle} at ${feature.event}`} width="640" height="360">}
+        <h3>{feature.cleanTitle}</h3>
+        <div class="meta">{feature.event}</div>
+      </a>
+      <ul class="tlist">
+        {rest.map((t) => <li><a href={`/talks/${t.slug}/`}>{t.cleanTitle}</a><div class="meta">{t.event}</div></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+)}
+
+{ideaCards.length > 0 && (
+<div class="wrap">
+  <section class="sec">
+    <div class="sec-head"><h2>Ideas I keep <em>coming back to</em></h2>{hasBlog && <a href="/blog/">All posts →</a>}</div>
+    <div class="ideas">
+      {ideaCards.map((i) => <div class="idea"><h3>{i.title}</h3><p>{i.text}</p><a href={i.href}>{i.cta}</a></div>)}
+    </div>
+  </section>
+</div>
+)}
+
+<div class="wrap">
+  <section class="sec" style="padding-top:20px">
+    <div class="two">
+      <div>
+        <div class="sec-head" style="margin-bottom:18px"><h2>Where I'll <em>be</em></h2>{site.calendarIcs && <a href={site.calendarIcs}>Subscribe ↗</a>}</div>
+        {upcoming.length ? (
+          <ul class="cal">
+            {upcoming.slice(0, 6).map((e) => (
+              <li><span class="d">{fmtDate(e.start.slice(0, 10))}</span><div><b>{e.url ? <a href={e.url}>{e.title}</a> : e.title}</b>{(e.location || e.note) && <div class="meta">{[e.location, e.note].filter(Boolean).join(' · ')}</div>}</div></li>
+            ))}
+          </ul>
+        ) : (
+          <p class="empty">Nothing public on the calendar right now. If you'd like me at your event, send a request.</p>
+        )}
+        {site.calendarIcs && <div class="source">Live from my public engagements calendar, updated automatically</div>}
+      </div>
+      <div class="ctabox">
+        <h3>Bring me to your event, team or podcast</h3>
+        <p style="margin:0;color:#433c33">Tell me the date, the audience and what you'd like them to leave with. I reply to every request within a week.</p>
+        <div class="row">
+          <a class="btn ink" href="/speaking/#request">Send a request</a>
+          {site.booking.call && <a class="btn" href={site.booking.call}>Book a 20-min call</a>}
+          {site.booking.topmate && <a class="btn" href={site.booking.topmate}>1:1 on Topmate</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{badges.length > 0 && (
+<section style="padding:20px 0 70px">
+  <div class="wrap"><div class="sec-head" style="margin-bottom:18px"><h2 style="font-size:1.8rem">Recognised by <em>the Linux Foundation and CNCF</em></h2><a href={site.links.credly}>All {badgeTotal} badges on Credly ↗</a></div></div>
+  <div class="badges"><div class="track">
+    {[0, 1].map((copy) => badges.map((b) => (
+      <a class="badge" href={b.url} title={b.name} aria-hidden={copy ? 'true' : undefined} tabindex={copy ? -1 : undefined}><img src={b.image} alt={copy ? '' : b.name} loading="lazy" width="92" height="92"><span>{b.name}</span></a>
+    )))}
+  </div></div>
+</section>
+)}
+</Base>

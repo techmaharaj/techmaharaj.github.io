@@ -1,0 +1,394 @@
+# One entry = one talk page at /talks/<slug>/. Keep newest first; the list shows this order.
+# Required: title, event, date (YYYY, YYYY-MM or YYYY-MM-DD), type.
+# type: keynote | talk | panel | webinar | podcast | workshop
+# Optional: video, thumbnail, sessionize, event_url, repo, slides, co_speakers, topics, slug, highlight
+# topics: slugs from src/data/topics.yaml
+
+- title: "Governing Agentic AI on Kubernetes: Who, What, and Why"
+  event: "Packt webinar"
+  date: "2026-12-05"
+  type: webinar
+  repo: https://github.com/techmaharaj/governing-agents-k8s
+  topics: [ai]
+
+- title: "The Prompt Layer: What Platform Engineering Has to Own Next"
+  event: "KubeCon + CloudNativeCon North America 2026"
+  date: "2026-11-10"
+  type: talk
+  video: https://www.youtube.com/watch?v=vZ64Kfk-f0U
+  repo: https://github.com/techmaharaj/prompt-layer-demo
+  sessionize: https://sessionize.com/s/atulpriya-sharma/the-prompt-layer-what-platform-engineering-has-to-/195054
+  topics: [ai, platform-engineering]
+  slug: the-prompt-layer
+  highlight: true
+
+- title: "Platform Engineering's Missing Chapter: Services Organisations"
+  event: "Platform Engineering Day - KubeCon + CloudNativeCon North America 2026"
+  date: "2026-11-09"
+  type: talk
+  sessionize: https://sessionize.com/s/atulpriya-sharma/platform-engineerings-missing-chapter-services-org/195052
+  video: https://www.youtube.com/watch?v=23hZNU1XI7c
+  topics: [platform-engineering]
+  highlight: true
+
+- title: "Build Your Golden Path Construction Playbook: A Maturity-First Implementation Approach"
+  event: "Platform Engineering Day - KubeCon + CloudNativeCon Europe 2026"
+  date: "2026-03-23"
+  type: talk
+  video: https://www.youtube.com/watch?v=2U9mj9EM_aA
+  topics: [platform-engineering]
+
+- title: "Your Most Privileged User Isn't Human: The Agent Security Blindspot"
+  event: "Open Source SecurityCon - KubeCon + CloudNativeCon Europe 2026"
+  date: "2026-03-23"
+  type: talk
+  video: https://www.youtube.com/watch?v=rMNwtStJFjw
+  topics: [ai]
+  highlight: true
+
+- title: "Accountable AI on Kubernetes: How platforms enforce what RBAC can't"
+  event: "PlatformCon - 2026"
+  date: "2026"
+  type: talk
+  video: https://www.youtube.com/watch?v=v20gXGyGUfU
+  topics: [ai, platform-engineering]
+
+- title: "Panel: Platform Engineering: Adoption, UX & Governance"
+  event: "KCD New York 2026"
+  date: "2026-06-10"
+  type: panel
+  co_speakers: ["Avinash Sabat", "Tyler Auerbeck"]
+  topics: [platform-engineering]
+
+- title: "AI on Kubernetes: A Community Roundtable on What's Working, What's Not"
+  event: "KCD Delhi 2026"
+  date: "2026"
+  type: keynote
+  video: https://www.youtube.com/watch?v=2CY91mPxj50
+  topics: [ai, community]
+
+- title: "Who Authorised That Agent? Accountability and Identity in Agent-Native Kubernetes"
+  event: "CloudXAI Summit - Bangalore"
+  date: "2026"
+  type: talk
+  sessionize: https://sessionize.com/s/atulpriya-sharma/who-authorized-that-agent-accountability-and-ident/195055
+  video: https://www.youtube.com/watch?v=6uPiNumBlNA
+  repo: https://github.com/techmaharaj/cloudxai-demo
+  topics: [ai]
+
+- title: "How to Stay Relevant in Tech: Learning from a CNCF Ambassador"
+  event: "YouTube Podcast"
+  date: "2026"
+  type: podcast
+  video: https://www.youtube.com/watch?v=zITaWS8k17c
+  topics: [community, content-creation]
+
+- title: "KubeCon 101 - Tracks and CFPs"
+  event: "Cloud Native Hyderabad January Meetup"
+  date: "2026"
+  type: talk
+  video: https://www.youtube.com/watch?v=64oU4SrBCgs
+  topics: [community]
+
+- title: "Why Resilience Testing Matters More Than You Think"
+  event: "Resilience Testing Talks - LitmusChaos"
+  date: "2026"
+  type: podcast
+  video: https://www.youtube.com/watch?v=pbMopGaaNcg
+  topics: [devops]
+
+- title: "Ad Hoc Guardrails to AI Contracts: Platform Governance That Works"
+  event: "BrightTALK Webinar - Business Applications Innovation Summit 2026"
+  date: "2026"
+  type: webinar
+  video: https://www.brighttalk.com/webcast/9059/675257
+  thumbnail: "https://cdn.brighttalk.com/ams/california/images/communication/675252/image_1108197.jpg?width=640&height=360"
+  topics: [ai, platform-engineering]
+
+- title: "Scaling Security Governance with Platform Engineering: A Proactive Approach for Workloads"
+  event: "BrightTALK Webinar - Information Security"
+  date: "2026"
+  type: webinar
+  video: https://www.brighttalk.com/webcast/288/662576
+  thumbnail: "https://cdn.brighttalk.com/ams/california/images/communication/662571/image_1080681.jpg?width=640&height=360"
+  topics: [platform-engineering]
+
+- title: "CNCF Platform Engineering TCG Update"
+  event: "CNCF-hosted Co-located Events, KubeCon NA 2026"
+  date: "2026-11"
+  type: talk
+  sessionize: https://sessionize.com/s/atulpriya-sharma/cncf-platform-engineering-technical-community-grou/195050
+  video: https://www.youtube.com/watch?v=hU1BCAE8yP4
+  topics: [platform-engineering]
+
+- title: "Keynote: The Cloud Native Cooperative: How Amul Already Solved AI's Trust Problem"
+  event: "KCD Gujarat 2026"
+  date: "2026-09-19"
+  type: keynote
+  topics: [ai]
+
+- title: "Economics of Platforms: Building Marketplaces beyond Golden Paths"
+  event: "KubeCon + CloudNativeCon North America 2025"
+  date: "2025-11"
+  type: talk
+  video: https://www.youtube.com/watch?v=nxsQJ2AOAss
+  topics: [platform-engineering]
+  highlight: true
+
+- title: "Panel: Shaping Platform Engineering's Future: From Community To Industry Standard Certification"
+  event: "Platform Engineering Day - KubeCon + CloudNativeCon North America 2025"
+  date: "2025-11-10"
+  type: panel
+  video: https://www.youtube.com/watch?v=0UYvUY58toE
+  topics: [platform-engineering]
+
+- title: "[Keynote] DX is the new UX"
+  event: "KubeCon + CloudNativeCon India 2025"
+  date: "2025-08"
+  type: keynote
+  video: https://www.youtube.com/watch?v=nJHoCO7IZCc
+  topics: [developer-experience]
+  highlight: true
+
+- title: "Let's Understand MCP: The USB Type-C Plug For Your AI Apps"
+  event: "KCD Bengaluru 2025"
+  date: "2025"
+  type: talk
+  video: https://www.youtube.com/watch?v=2BP12W3LVVw
+  topics: [ai]
+
+- title: "Platform Abstractions an Asset or Liability?"
+  event: "Platform Engineering Day - KubeCon + CloudNativeCon Europe 2025"
+  date: "2025-04-01"
+  type: talk
+  sessionize: https://sessionize.com/s/atulpriya-sharma/platform-abstractions-an-asset-or-liability-lets-u/131877
+  video: https://www.youtube.com/watch?v=M5X5NCzlzIA
+  topics: [platform-engineering]
+
+- title: "Platform Engineering Day | Project Updates"
+  event: "Platform Engineering Day - KubeCon + CloudNativeCon Europe 2025"
+  date: "2025-04-01"
+  type: talk
+  video: https://www.youtube.com/watch?v=y-s4U8mKpVI
+  topics: [platform-engineering]
+
+- title: "Invisible Security: Embedding GenAI Guards Into Developer Workflows"
+  event: "BrightTALK Webinar - Information Security"
+  date: "2025"
+  type: webinar
+  video: https://www.brighttalk.com/webcast/288/642639
+  thumbnail: "https://cdn.brighttalk.com/ams/california/images/communication/642632/image_1038244.jpg?width=640&height=360"
+  topics: [ai]
+
+- title: "The AI-Enabled Developer: Maximizing Productivity Across the Development Pipeline"
+  event: "BrightTALK Webinar - Application Development and Management"
+  date: "2025"
+  type: webinar
+  video: https://www.brighttalk.com/webcast/5742/634622
+  thumbnail: "https://cdn.brighttalk.com/ams/california/images/communication/634619/image_1021851.jpg?width=640&height=360"
+  topics: [ai, developer-experience]
+
+- title: "Opening Remarks: #cTENcf Hyderabad"
+  event: "Cloud Native Hyderabad, CNCF 10 years"
+  date: "2025-08-13"
+  type: talk
+  video: https://www.youtube.com/watch?v=89BiYmWRdNY
+  topics: [community]
+
+- title: "Beyond ChatGPT: Building AI That Actually Does Something"
+  event: "HackPrix 2025"
+  date: "2025-05-06"
+  type: talk
+  video: https://www.youtube.com/watch?v=Kn8WrnWtJbA
+  topics: [ai]
+
+- title: "Keynote: Don't Ask Murali to Open: Platform Team Positioning That Works"
+  event: "KCD Sri Lanka 2025"
+  date: "2025-10-26"
+  type: keynote
+  topics: [platform-engineering]
+
+- title: "Mastering Myself Before Mastering Kyverno"
+  event: "Cloud Native University - KubeCon + CloudNativeCon North America 2024"
+  date: "2024-11-12"
+  type: talk
+  sessionize: https://sessionize.com/s/atulpriya-sharma/mastering-myself-before-mastering-kyverno-lessons-/126194
+  video: https://www.youtube.com/watch?v=phwVttZYt4Q
+  topics: [devops, content-creation]
+
+- title: "Are You Really Ready to Adopt a Platform?"
+  event: "Platform Engineering Day - KubeCon + CloudNativeCon North America 2024"
+  date: "2024-11-12"
+  type: talk
+  video: https://www.youtube.com/watch?v=gX61Yl1M2PQ
+  topics: [platform-engineering]
+
+- title: "Platform Working Group Updates"
+  event: "KubeCon + CloudNativeCon North America 2024"
+  date: "2024-11"
+  type: talk
+  video: https://www.youtube.com/watch?v=ZDLcBUviej4
+  topics: [platform-engineering]
+
+- title: "Is Platform Engineering only about IDPs? Think Again"
+  event: "PlatformCon 2024"
+  date: "2024-06"
+  type: talk
+  video: https://www.youtube.com/watch?v=r6kOlzlVL0o
+  topics: [platform-engineering]
+
+- title: "Empower Your Platform Journey with Platforms Working Group"
+  event: "KubeCon + CloudNativeCon India 2024"
+  date: "2024-12"
+  type: talk
+  video: https://www.youtube.com/watch?v=Pq_TYQyN0WI
+  topics: [platform-engineering]
+
+- title: "Opening Remarks - KCD Hyderabad 2024"
+  event: "KCD Hyderabad 2024"
+  date: "2024"
+  type: talk
+  video: https://www.youtube.com/watch?v=5AUhlk9tCoc
+  topics: [community]
+
+- title: "How Not To Fail At Platform Engineering"
+  event: "KCD Kerala 2024"
+  date: "2024"
+  type: talk
+  video: https://www.youtube.com/watch?v=e7lTNK8Xt8k
+  topics: [platform-engineering]
+
+- title: "Is Your Kubernetes Testing Stuck in the Past? Let's Modernize it with Testkube and GPTScript"
+  event: "DevOpsDays Kerala - 2024"
+  date: "2024"
+  type: talk
+  video: https://www.youtube.com/watch?v=rsN9S049Y7k
+  topics: [devops]
+
+- title: "Unwrapping Multi-Cluster Security: One Layer At A Time"
+  event: "BrightTALK Webinar - Enterprise Architecture"
+  date: "2024"
+  type: webinar
+  video: https://www.brighttalk.com/webcast/679/613656
+  thumbnail: "https://cdn.brighttalk.com/ams/california/images/communication/613650/image_978204.jpg?width=640&height=360"
+  topics: [devops]
+
+- title: "Want to Secure K8s Clusters? Think Paralus."
+  event: "Project Lightning Talk, KubeCon EU 2024"
+  date: "2024-03"
+  type: talk
+  video: https://www.youtube.com/watch?v=7_NqnnBqLls
+  topics: [devops]
+
+- title: "AI Webinar Ep01: How We Built Our AI Lab"
+  event: "InfraCloud AI webinar series"
+  date: "2024-09-05"
+  type: webinar
+  video: https://www.youtube.com/watch?v=IncYz7UpNgo
+  topics: [ai]
+
+- title: "Deep Dive into Developer Productivity, DORA, and Platform Engineering"
+  event: "InfraCloud Platform Engineering webinar series"
+  date: "2024-07-18"
+  type: webinar
+  video: https://www.youtube.com/watch?v=_eNFMEY9fGQ
+  topics: [platform-engineering, developer-experience]
+
+- title: "Optimizing Engineering Workflows with Dagger"
+  event: "InfraCloud Platform Engineering webinar series"
+  date: "2024-06-20"
+  type: webinar
+  video: https://www.youtube.com/watch?v=0S9H2QRvOjw
+  topics: [platform-engineering]
+
+- title: "Building Efficient Developer Portals with Backstage"
+  event: "InfraCloud Platform Engineering webinar series"
+  date: "2024-06-05"
+  type: webinar
+  video: https://www.youtube.com/watch?v=-gxtSpgkHLE
+  topics: [platform-engineering]
+
+- title: "Cloud Agnostic App Images with Buildpacks"
+  event: "InfraCloud Platform Engineering webinar series"
+  date: "2024-05-23"
+  type: webinar
+  video: https://www.youtube.com/watch?v=LRNRhfQErKQ
+  topics: [platform-engineering]
+
+- title: "Designing Observability and Monitoring as Platform Engineers"
+  event: "InfraCloud Platform Engineering webinar series"
+  date: "2024-05-09"
+  type: webinar
+  video: https://www.youtube.com/watch?v=TGloiutOOss
+  topics: [platform-engineering, devops]
+
+- title: "Platform Automation Using Crossplane"
+  event: "InfraCloud Platform Engineering webinar series"
+  date: "2024-04-25"
+  type: webinar
+  video: https://www.youtube.com/watch?v=Kgn53TfWyWE
+  topics: [platform-engineering]
+
+- title: "Decoding Internal Developer Portals (IDPs) with Port"
+  event: "InfraCloud Platform Engineering webinar series"
+  date: "2024-03-14"
+  type: webinar
+  video: https://www.youtube.com/watch?v=VGgHUzTHUUc
+  topics: [platform-engineering]
+
+- title: "Optimizing Platform Engineering Workflows with Devtron"
+  event: "InfraCloud Platform Engineering webinar series"
+  date: "2024-02-28"
+  type: webinar
+  video: https://www.youtube.com/watch?v=QgEYtMSHLek
+  topics: [platform-engineering]
+
+- title: "Deep Dive into Workload Specification with Score"
+  event: "InfraCloud Platform Engineering webinar series"
+  date: "2024-02-15"
+  type: webinar
+  video: https://www.youtube.com/watch?v=rd2KWGHZQsg
+  topics: [platform-engineering]
+
+- title: "Harnessing vCluster for Developer Efficiency"
+  event: "InfraCloud Platform Engineering webinar series"
+  date: "2024-02-01"
+  type: webinar
+  video: https://www.youtube.com/watch?v=b59ArniNjik
+  topics: [platform-engineering, developer-experience]
+
+- title: "Building Quality Centric Platforms with Testkube"
+  event: "InfraCloud Platform Engineering webinar series"
+  date: "2024-01-19"
+  type: webinar
+  video: https://www.youtube.com/watch?v=fCRo6R9hi80
+  topics: [platform-engineering, devops]
+
+- title: "From Perimeter to Zero Trust: Securing Kubernetes with Paralus"
+  event: "KCD Pakistan 2023"
+  date: "2023-02"
+  type: talk
+  video: https://www.youtube.com/watch?v=RCQJq966sK8
+  topics: [devops]
+
+- title: "Observability Essentials: From Data Collection to Actionable Insights"
+  event: "Women In Cloud Native"
+  date: "2023"
+  type: talk
+  video: https://www.youtube.com/watch?v=a4yywxaWrwg
+  topics: [devops]
+
+- title: "Mesh Matters: Harness Chaos, Embrace Reliability"
+  event: "Cloud Native Rejekts - Chicago"
+  date: "2023-11"
+  type: talk
+  video: https://www.youtube.com/watch?v=K32-I74a_Z8
+  topics: [devops]
+
+- title: "From Chaos to Calm: Improving Service Mesh Reliability"
+  event: "KCD Chennai - 2023"
+  date: "2023"
+  type: talk
+  video: https://www.youtube.com/watch?v=fB-cFVM3XeU
+  topics: [devops]
+

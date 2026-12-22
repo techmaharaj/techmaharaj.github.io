@@ -1,0 +1,11 @@
+---
+import { TYPE_LABEL, joinNames, type Talk } from '../lib/data';
+interface Props { talk: Talk }
+const { talk: t } = Astro.props;
+---
+<div class="trow" data-type={t.type} data-topics={t.topics.join(' ')}>
+  {t.thumb ? <img src={t.thumb} alt="" loading="lazy" width="150" height="84"> : <div class="norec">no recording</div>}
+  <a class="t" href={`/talks/${t.slug}/`}>{t.cleanTitle}</a>
+  <span class="ev meta">{t.event}{t.co_speakers.length > 0 && ` · with ${joinNames(t.co_speakers)}`}</span>
+  <span class={t.type === 'keynote' ? 'type key' : 'type'}>{TYPE_LABEL[t.type]}</span>
+</div>

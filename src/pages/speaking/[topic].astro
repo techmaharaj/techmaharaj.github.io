@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import TalkRow from '../../components/TalkRow.astro';
+import { topics, talksOn, articles, md, fmtDate, site, type Topic } from '../../lib/data';
+
+export function getStaticPaths() {
+  return topics.map((t) => ({ params: { topic: t.slug }, props: { topic: t } }));
+}
+const { topic } = Astro.props as { topic: Topic };
+const list = talksOn(topic.slug);
+const samples = topic.show_articles ? articles.filter((a) => a.date && a.date.length === 10).slice(0, 8) : [];
+const others = topics.filter((t) => t.slug !== topic.slug);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${topic.h1}: talks by ${site.person}`,
+  description: topic.description,
+  url,
+  about: topic.label,
+  author: { '@type': 'Person', '@id': 'https://techmaharaj.in/#person', name: site.person },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: list.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/talks/${t.slug}/`, Astro.site).href, name: t.cleanTitle })),
+  },
+};
+---
+<Base title={`${topic.seo_title} · ${site.person}`} description={topic.description} jsonLd={jsonLd}>
+<div class="wrap">
+  <header class="phead">
+    <div class="crumbs"><a href="/">Home</a> / <a href="/speaking/">Speaker kit</a> / {topic.label}</div>
+    <div class="kicker" style="margin-top:22px">Talks by {site.person}</div>
+    <h1>{topic.h1}</h1>
+    {topic.intro.map((p, i) => <p style={i ? 'margin-top:14px' : undefined} set:html={md(p)} />)}
+    <div style="display:flex;gap:12px;margin-top:26px;flex-wrap:wrap">
+      <a class="btn saf" href={`/speaking/?topic=${topic.slug}#request`}>Request a talk on this</a>
+      <a class="btn" href="/speaking/">Speaker kit</a>
+    </div>
+  </header>
+
+  {list.length > 0 && (
+    <section class="sec" style="padding-top:44px">
+      <div class="sec-head" style="margin-bottom:10px"><h2 style="font-size:2rem">{list.length} {list.length === 1 ? 'talk' : 'talks'} on <em>{topic.label.toLowerCase().replace(/^ai/, 'AI')}</em></h2><a href="/talks/">All talks →</a></div>
+      {list.map((t) => <TalkRow talk={t} />)}
+    </section>
+  )}
+
+  {samples.length > 0 && (
+    <section class="sec" style={list.length ? 'padding-top:0' : 'padding-top:44px'}>
+      <div class="sec-head" style="margin-bottom:10px"><h2 style="font-size:2rem">Writing <em>samples</em></h2><a href="/articles/">All {articles.length} articles →</a></div>
+      {samples.map((a) => <div class="arow"><a href={a.url}>{a.title}</a><span class="meta">{a.publication}</span><span class="meta d">{a.date && fmtDate(a.date)}</span></div>)}
+    </section>
+  )}
+
+  <section class="sec" style="padding-top:0">
+    <div class="ctabox">
+      <h3>Want a talk on {topic.label.toLowerCase().replace(/^ai/, 'AI')}?</h3>
+      <p style="margin:0;color:#433c33">Any of these can be adapted for a keynote, a session, a workshop or an internal team talk. Tell me about the audience and I'll reply within a week.</p>
+      <div class="row"><a class="btn ink" href={`/speaking/?topic=${topic.slug}#request`}>Send a request</a>{site.booking.call && <a class="btn" href={site.booking.call}>Book a 20-min call</a>}</div>
+    </div>
+    <p class="meta" style="margin-top:28px">Other topics: {others.map((t, i) => <Fragment>{i > 0 && ' · '}<a href={`/speaking/${t.slug}/`}>{t.label}</a></Fragment>)}</p>
+  </section>
+</div>
+</Base>

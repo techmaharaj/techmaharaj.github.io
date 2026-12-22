@@ -1,0 +1,445 @@
+# Work published elsewhere, listed at /articles/. Newest first.
+# Required: title, publication, url. date: YYYY, YYYY-MM or YYYY-MM-DD (leave out if unknown).
+
+- title: "What Is Contract Testing? Approaches and When to Use It"
+  publication: Testkube
+  url: https://testkube.io/blog/contract-testing-microservices
+  date: "2026-11-12"
+
+- title: "Testing Platform Security: 5 Controls and a Review Checklist"
+  publication: Testkube
+  url: https://testkube.io/blog/testing-platform-security-guide
+  date: "2026-11-11"
+
+- title: "Custom Testkube Agent Skills for TestWorkflow Standards"
+  publication: Testkube
+  url: https://testkube.io/blog/custom-testkube-agent-skills
+  date: "2026-11-09"
+
+- title: "AI in the Software Testing Lifecycle: What Works"
+  publication: Testkube
+  url: https://testkube.io/blog/ai-across-software-testing-lifecycle
+  date: "2026-10-26"
+
+- title: "Why Kubernetes GPU Scheduling Keeps Breaking Your Golden Path"
+  publication: Improving
+  url: https://www.improving.com/thoughts/gpu-platform-engineering-golden-path/
+  date: "2026-10-06"
+
+- title: "Testing AI Agents: Why Execution Location Matters"
+  publication: Testkube
+  url: https://testkube.io/blog/where-testing-ai-agents-act
+  date: "2026-09-28"
+
+- title: "Platform Engineering for Service-Based Organizations"
+  publication: Improving
+  url: https://www.improving.com/thoughts/platform-engineering-service-organizations/
+  date: "2026-09-28"
+
+- title: "Testkube Agent Skills: How AI Agents Run Kubernetes Tests"
+  publication: Testkube
+  url: https://testkube.io/blog/testkube-agent-skills
+  date: "2026-09-09"
+
+- title: "Platform engineering maturity: From toolchain to self-service"
+  publication: CNCF
+  url: https://www.cncf.io/blog/2026/09/01/platform-engineering-maturity-from-toolchain-to-self-service/
+  date: "2026-09-01"
+
+- title: "How to Test AI Systems Across All Four Layers"
+  publication: Testkube
+  url: https://testkube.io/blog/testing-ai-systems-four-layers
+  date: "2026-08-28"
+
+- title: "Platform Engineering Maturity: From Toolchain to Self-Service"
+  publication: Improving
+  url: https://www.improving.com/thoughts/platform-engineering-maturity-model/
+  date: "2026-08-06"
+
+- title: "The Four-Layer AI Stack: Where Testing Breaks Down"
+  publication: Testkube
+  url: https://testkube.io/blog/testing-ai-systems-model-agent-layers
+  date: "2026-07-24"
+
+- title: "Internal Developer Portal (IDP): What Reduces Cognitive Load"
+  publication: Improving
+  url: https://www.improving.com/thoughts/internal-developer-portal-what-reduces-cognitive-load/
+  date: "2026-07-23"
+
+- title: "Observability-Driven Development"
+  publication: Improving
+  url: https://www.improving.com/thoughts/observability-driven-development-designing-observable-applications/
+  date: "2026-07-02"
+
+- title: "Test Observability: Fix Flaky Kubernetes Tests"
+  publication: Testkube
+  url: https://testkube.io/blog/test-observability-kubernetes-test-reliability
+  date: "2026-06-11"
+
+- title: "Centralized test observability for AI-ready testing"
+  publication: Testkube
+  url: https://testkube.io/blog/centralized-test-observability
+  date: "2026-06-04"
+
+- title: "Validate Every Layer of Your Kubernetes Infrastructure"
+  publication: Testkube
+  url: https://testkube.io/blog/validate-kubernetes-infrastructure-layers
+  date: "2026-05-05"
+
+- title: "Everyone Talks About Golden Paths. Nobody Talks About..."
+  publication: Improving
+  url: https://www.improving.com/thoughts/building-golden-paths/
+  date: "2026-04-29"
+
+- title: "Your Most Privileged User Isn't Human, And Your Platform..."
+  publication: Improving
+  url: https://www.improving.com/thoughts/platform-security-governance-ai-agents/
+  date: "2026-03-12"
+
+- title: "Where to start with AI agents in Testkube"
+  publication: Testkube
+  url: https://testkube.io/blog/where-to-start-ai-agents-testkube
+  date: "2026"
+
+- title: "Orchestrating complex validation scenarios at AI velocity"
+  publication: Testkube
+  url: https://testkube.io/blog/orchestrating-complex-validation-ai-velocity
+  date: "2026"
+
+- title: "Using AI to detect flaky tests"
+  publication: Testkube
+  url: https://testkube.io/blog/ai-detect-diagnose-flaky-tests-kubernetes
+  date: "2026"
+
+- title: "Building Your First Testkube AI Agent"
+  publication: Testkube
+  url: https://testkube.io/blog/building-your-first-testkube-ai-agent
+  date: "2026"
+
+- title: "Decoupled Testing: The Future of Continuous Quality in Kubernetes"
+  publication: Testkube
+  url: https://testkube.io/blog/decoupled-testing-the-future-of-continuous-quality-in-kubernetes
+  date: "2026"
+
+- title: "The End of Pipeline Sprawl"
+  publication: Testkube
+  url: https://testkube.io/blog/pipeline-sprawl-continuous-feedback-centralized-test-orchestration
+  date: "2026"
+
+- title: "Why Continuous Testing Is the Missing Link in AI-Powered Development"
+  publication: Testkube
+  url: https://testkube.io/blog/continuous-testing-ai-development
+  date: "2026"
+
+- title: "What Nobody Tells You About Golden Paths at Scale"
+  publication: Improving
+  url: https://www.improving.com/thoughts/what-nobody-tells-you-about-golden-paths-at-scale/
+  date: "2026"
+
+- title: "From AI Coding to Continuous Validation: Closing the Loop"
+  publication: Testkube
+  url: https://testkube.io/blog/continuous-validation-ai-coding
+  date: "2026"
+
+- title: "Know Your Developer: DX Strategies for Internal vs External Developers"
+  publication: Improving
+  url: https://www.improving.com/thoughts/know-your-developer/
+  date: "2025-09-24"
+
+- title: "How Testkube MCP Enables Intelligent Test Orchestration"
+  publication: Testkube
+  url: https://testkube.io/blog/testkube-mcp-intelligent-test-orchestration
+  date: "2025"
+
+- title: "When AI Writes More Code Than You Can Test"
+  publication: Testkube
+  url: https://testkube.io/blog/when-ai-writes-more-code-than-you-can-test
+  date: "2025"
+
+- title: "Integration and E2E Testing in Pipelines: Building Confidence at Scale"
+  publication: Testkube
+  url: https://testkube.io/blog/integration-end-to-end-testing-cicd-pipelines
+  date: "2025"
+
+- title: "How To Test Microservices: The Cloud Native Way"
+  publication: Testkube
+  url: https://testkube.io/blog/cloud-native-microservices-testing-strategies
+  date: "2025"
+
+- title: "Cloud Native Testing Maturity Model: 5 Stages to Evolve Your Testing Strategy"
+  publication: Testkube
+  url: https://testkube.io/blog/cloud-native-testing-maturity-model
+  date: "2025"
+
+- title: "Enterprise Kubernetes Testing: From Code Validation to Business Transformation"
+  publication: Testkube
+  url: https://testkube.io/blog/enterprise-kubernetes-testing-business-transformation
+  date: "2025"
+
+- title: "Building AI-Assisted Test Workflows with Testkube MCP and GitHub Copilot"
+  publication: Testkube
+  url: https://testkube.io/blog/building-ai-assisted-test-workflows-testkube-mcp-github-copilot
+  date: "2025"
+
+- title: "Orchestrating Chaos Engineering with Testkube and Chaos Mesh"
+  publication: Testkube
+  url: https://testkube.io/blog/orchestrating-chaos-engineering-with-testkube-and-chaos-mesh
+  date: "2025"
+
+- title: "Reliability Testing in Kubernetes: How to Build Confidence in Cloud-Native Systems"
+  publication: Testkube
+  url: https://testkube.io/blog/reliability-testing-kubernetes-cloud-native-systems
+  date: "2025"
+
+- title: "Kubernetes Security Testing Framework: A Guide to Securing Your Cloud-Native Workloads"
+  publication: Testkube
+  url: https://testkube.io/blog/kubernetes-security-testing-guide
+  date: "2025"
+
+- title: "Streamlined Kubernetes Testing: How Testcontainers and Testkube Work Together"
+  publication: Testkube
+  url: https://testkube.io/blog/streamlined-kubernetes-testing-with-testcontainers-testkube
+  date: "2025"
+
+- title: "AI-Enabled Developer: A Complete Guide to Maximizing Development Productivity"
+  publication: Improving (InfraCloud)
+  url: https://www.improving.com/thoughts/ai-enabled-developer-maximizing-development-productivity/
+  date: "2025"
+
+- title: "How to Integrate Testkube with Helm for Easier Test Management"
+  publication: Testkube
+  url: https://testkube.io/blog/how-to-integrate-testkube-with-helm-for-easier-test-management
+  date: "2025"
+
+- title: "Model Context Protocol: The USB-C for AI: Simplifying LLM Integration"
+  publication: Improving (InfraCloud)
+  url: https://www.improving.com/thoughts/model-context-protocol-simplifying-llm-integration/
+  date: "2025"
+
+- title: "Infrastructure Testing in Kubernetes"
+  publication: Testkube
+  url: https://testkube.io/blog/infrastructure-testing-in-kubernetes
+  date: "2025"
+
+- title: "Leveraging Testkube as a Quality Gate in Multi-Stage Deployments with Keptn"
+  publication: Testkube
+  url: https://testkube.io/blog/leveraging-testkube-as-a-quality-gate-in-multi-stage-deployments-with-keptn
+  date: "2025"
+
+- title: "How To Run Static Analysis On Your CI/CD Pipelines Using AI"
+  publication: dev.to (CodeRabbit)
+  url: https://dev.to/coderabbitai/how-to-run-static-analysis-on-your-cicd-pipelines-using-ai-3cl4
+  date: "2024-10-17"
+
+- title: "Build an AI Testing Assistant with GPTScript & Testkube"
+  publication: Testkube
+  url: https://testkube.io/blog/building-a-testing-ai-assistant-with-gptscript-and-testkube
+  date: "2024-09-25"
+
+- title: "Platform Engineering At KubeCon EU 2024: Recap"
+  publication: CNCF TAG App Delivery
+  url: https://tag-app-delivery.cncf.io/blog/platform-engineering-at-kubecon-eu-2024-recap/
+  date: "2024-05-06"
+
+- title: "Paralus at KubeCon EU 2024"
+  publication: Paralus
+  url: https://www.paralus.io/blog/paralus-at-kubecon-eu-2024
+  date: "2024-03-19"
+
+- title: "Treat Your Developers As Customers: Platform Engineering"
+  publication: dev.to
+  url: https://dev.to/techmaharaj/treat-your-developers-as-customers-platform-engineering-3gh8
+  date: "2024-02-22"
+
+- title: "Platform Engineering is Not Just About Tools"
+  publication: The New Stack
+  url: https://thenewstack.io/platform-engineering-is-not-just-about-the-tools/
+  date: "2024"
+
+- title: "Decoding Golden Paths: The Highway For Your Developers"
+  publication: PlatformEngineering.org
+  url: https://platformengineering.org/blog/decoding-golden-paths-the-highway-for-your-developers
+  date: "2024"
+
+- title: "How To Fail At Platform Engineering"
+  publication: CNCF
+  url: https://www.cncf.io/blog/2024/03/08/how-to-fail-at-platform-engineering/
+  date: "2024"
+
+- title: "My KubeCon + CloudNativeCon NA Chicago 2023 Experience"
+  publication: CNCF
+  url: https://www.cncf.io/blog/2023/11/28/my-kubecon-cloudnativecon-na-chicago-2023-experience/
+  date: "2024"
+
+- title: "NPCI Releases Falcon: An Open source Hyperledger Fabric Deployment Helper for Kubernetes"
+  publication: dev.to
+  url: https://dev.to/techmaharaj/npci-releases-falcon-an-open-source-hyperledger-fabric-deployment-helper-for-kubernetes-nak
+  date: "2023-08-30"
+
+- title: "Machine Learning 101: Everything You Need to Know About It"
+  publication: dev.to
+  url: https://dev.to/techmaharaj/machine-learning-101-everything-you-need-to-know-about-it-24g0
+  date: "2023-04-05"
+
+- title: "Paralus at KCD Pakistan 2023"
+  publication: Paralus
+  url: https://www.paralus.io/blog/paralus-kcd-pakistan-2023
+  date: "2023-02-22"
+
+- title: "Solving Challenges of Kubernetes YAML Manifest using Monokle"
+  publication: dev.to
+  url: https://dev.to/techmaharaj/solving-challenges-of-kubernetes-yaml-manifest-using-monokle-4e1k
+  date: "2023-02-07"
+
+- title: "Paralus Is Now A CNCF Sandbox Project"
+  publication: Paralus
+  url: https://www.paralus.io/blog/paralus-cncf-sandbox-project
+  date: "2023-01-13"
+
+- title: "Getting started with contributing in WG Platforms"
+  publication: CNCF TAG App Delivery
+  url: https://tag-app-delivery.cncf.io/blog/contributing-to-wg-platforms/
+  date: "2023"
+
+- title: "How to Fail at Platform Engineering?"
+  publication: Improving (InfraCloud)
+  url: https://www.improving.com/thoughts/how-to-fail-at-platform-engineering/
+  date: "2023"
+
+- title: "Platform Engineering 101: Get Started with Platforms"
+  publication: Improving (InfraCloud)
+  url: https://www.improving.com/thoughts/platform-engineering-101/
+  date: "2023"
+
+- title: "Guide to Istio’s Authentication and Authorization Policies"
+  publication: Improving (InfraCloud)
+  url: https://www.improving.com/thoughts/istio-authentication-authorization-policies/
+  date: "2023"
+
+- title: "MLOps for Beginners: Getting Started with MLOps"
+  publication: Improving (InfraCloud)
+  url: https://www.improving.com/thoughts/introduction-to-mlops/
+  date: "2023"
+
+- title: "Launching Paralus 1-Click App on DigitalOcean Marketplace"
+  publication: Paralus
+  url: https://www.paralus.io/blog/launching-paralus-1-click-app-digitalocean-marketplace
+  date: "2022-10-18"
+
+- title: "5 Tips To Secure Access To Kubernetes Clusters"
+  publication: Paralus
+  url: https://www.paralus.io/blog/tips-to-secure-access-to-kubernetes-clusters
+  date: "2022-10-14"
+
+- title: "Perimeter vs Zero Trust For Kubernetes"
+  publication: Paralus
+  url: https://www.paralus.io/blog/perimeter-vs-zero-trust-kubernetes
+  date: "2022-09-16"
+
+- title: "Tutorial: How to set up Paralus on Digital Ocean"
+  publication: Paralus
+  url: https://www.paralus.io/blog/paralus-quickstart-digital-ocean
+  date: "2022-09-02"
+
+- title: "Understanding Just-in-time (JIT) Access with Service Accounts in Paralus"
+  publication: Paralus
+  url: https://www.paralus.io/blog/paralus-jit-access-service-account
+  date: "2022-08-25"
+
+- title: "How To Use Audit Logs In Paralus"
+  publication: Paralus
+  url: https://www.paralus.io/blog/paralus-audit-logs
+  date: "2022-08-05"
+
+- title: "Tutorial: How to set up Paralus on Microk8s"
+  publication: Paralus
+  url: https://www.paralus.io/blog/paralus-quickstart-microk8s
+  date: "2022-07-29"
+
+- title: "Configuring Centralized Kubectl Access To Clusters With Paralus"
+  publication: Paralus
+  url: https://www.paralus.io/blog/centralized-kubectl-access
+  date: "2022-07-22"
+
+- title: "Tutorial: How to set up Paralus on GKE"
+  publication: Paralus
+  url: https://www.paralus.io/blog/paralus-quickstart-gke
+  date: "2022-07-05"
+
+- title: "Tutorial: How to set up Paralus on AKS"
+  publication: Paralus
+  url: https://www.paralus.io/blog/paralus-quickstart-aks
+  date: "2022-06-30"
+
+- title: "Tutorial: How to set up Paralus on Amazon EKS"
+  publication: Paralus
+  url: https://www.paralus.io/blog/eks-quickstart
+  date: "2022-06-27"
+
+- title: "Tutorial: How to set up Paralus on Kind"
+  publication: Paralus
+  url: https://www.paralus.io/blog/kind-quickstart
+  date: "2022-06-24"
+
+- title: "Getting started with ArgoCD in under 5 mins!"
+  publication: dev.to
+  url: https://dev.to/techmaharaj/getting-started-with-argocd-in-under-5-mins-1n76
+  date: "2022-03-04"
+
+- title: "How to use Argo Rollouts for A/B Testing in Progressive Delivery"
+  publication: Improving (InfraCloud)
+  url: https://www.improving.com/thoughts/progressive-delivery-ab-testing-argo-rollouts/
+  date: "2022"
+
+- title: "4 Reasons to Choose Fission Kubernetes Serverless Framework"
+  publication: Fission
+  url: https://fission.io/blog/4-reasons-to-choose-fission-kubernetes-serverless-framework/
+
+- title: "8 Must Know Terms for a Serverless Developer"
+  publication: Fission
+  url: https://fission.io/blog/8-must-know-terms-for-a-serverless-developer/
+
+- title: "Building a Serverless URL Shortener with MongoDB Atlas and Fission"
+  publication: Fission
+  url: https://fission.io/blog/building-a-serverless-url-shortener-with-mongodb-atlas-and-fission/
+
+- title: "Demystifying Fission: HTTP Requests in Fission"
+  publication: Fission
+  url: https://fission.io/blog/demystifying-fission-http-requests-in-fission/
+
+- title: "Demystifying Fission: New Deploy"
+  publication: Fission
+  url: https://fission.io/blog/demystifying-fission-new-deploy/
+
+- title: "Demystifying Fission: Pool Manager"
+  publication: Fission
+  url: https://fission.io/blog/demystifying-fission-pool-manager/
+
+- title: "Developing a Serverless Twitter Bot on Fission"
+  publication: Fission
+  url: https://fission.io/blog/developing-a-serverless-twitter-bot-on-fission/
+
+- title: "Fission Serverless Function + Zapier Webhook: Automate Your Workflows"
+  publication: Fission
+  url: https://fission.io/blog/fission-serverless-function--zapier-webhook-automate-your-workflows/
+
+- title: "Guestbook Application with Fission and CockroachDB"
+  publication: Fission
+  url: https://fission.io/blog/guestbook-application-with-fission-and-cockroachdb/
+
+- title: "How to use PostgreSQL database with Fission functions"
+  publication: Fission
+  url: https://fission.io/blog/how-to-use-postgresql-database-with-fission-functions/
+
+- title: "New features in Fission: Health check, Authentication & much more"
+  publication: Fission
+  url: https://fission.io/blog/new-features-in-fission-health-check-authentication-much-more/
+
+- title: "Observability with OpenTelemetry & Datadog in Fission"
+  publication: Fission
+  url: https://fission.io/blog/observability-with-opentelemetry-datadog-in-fission/
+
+- title: "Single or Monolith Serverless Functions: What should you choose?"
+  publication: Fission
+  url: https://fission.io/blog/single-or-monolith-serverless-functions-what-should-you-choose/
+

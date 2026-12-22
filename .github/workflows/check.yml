@@ -1,0 +1,43 @@
+name: check
+on:
+  push:
+    branches: [astro, main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - name: No em or en dashes in source copy
+        run: |
+          if grep -rnP '[\x{2013}\x{2014}]' src functions scripts public --exclude-dir=generated; then
+            echo "::error::Em or en dash found in the files above"; exit 1
+          fi
+      - run: npx astro check
+      - run: npm run build
+      - name: No em or en dashes in the built site
+        run: |
+          if grep -rlP '[\x{2013}\x{2014}]' dist --include='*.html' --include='*.txt' --include='*.xml'; then
+            echo "::error::Em or en dash in the built pages above"; exit 1
+          fi
+      - name: Expected pages exist
+        run: |
+          for p in index.html talks/index.html talks/the-prompt-layer/index.html articles/index.html speaking/index.html work-with-me/index.html blog/index.html 404.html speaking/bio-short.txt og-default.png rss.xml sitemap-index.xml robots.txt _redirects; do
+            test -f "dist/$p" || { echo "::error::missing dist/$p"; exit 1; }
+          done
+          echo "talk pages: $(ls dist/talks | grep -vc index.html)"
+          grep -c 'application/ld+json' dist/index.html dist/talks/the-prompt-layer/index.html
+          ls -la dist/_astro/*.webp dist/og-default.png
+      - name: Worker bundles
+        run: npx --yes wrangler@4 deploy --dry-run --outdir /tmp/worker-out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
