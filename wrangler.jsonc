@@ -3,6 +3,8 @@
   "name": "techmaharaj-website",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
+  // Keep variables set in the dashboard when Workers Builds deploys.
+  "keep_vars": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
