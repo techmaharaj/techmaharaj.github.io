@@ -1,4 +1,4 @@
-# Speaker kit copy at /speaking/. [text](url) makes a link.
+# Speaker kit copy at /speaking/. Topics live in topics.yaml.
 bios:
   short: >-
     Atulpriya Sharma is a Principal Developer Advocate at Improving and a CNCF Ambassador. He co-chaired
@@ -22,15 +22,8 @@ bios:
     most of his talks start with what breaks. He writes about platform engineering, golden paths and AI
     governance for Testkube, CNCF and The New Stack, and has been blogging since 2012. He holds a B.Tech in
     Computer Science and a PGDM in Marketing, and lives in Hyderabad.
-topics:
-  - title: Platforms that govern AI agents
-    text: Identity, accountability and policy for agents on Kubernetes. [The Prompt Layer](/talks/the-prompt-layer/), [Your Most Privileged User Isn't Human](/talks/your-most-privileged-user-isnt-human/).
-  - title: Platform engineering beyond the portal
-    text: Golden paths, abstraction debt, platform economics, and why adoption is the real metric.
-  - title: Developer experience as a business lever
-    text: How technical friction shows up in revenue, hiring and churn. From the KubeCon India keynote, [DX Is the New UX](/talks/dx-is-the-new-ux/).
-  - title: Building communities and conference careers
-    text: CFPs, program committees and running a community group, from someone who has sat on both sides.
+# "Watch me first" on the speaker kit: talk slugs, in order.
+featured: [dx-is-the-new-ux, the-prompt-layer, economics-of-platforms]
 formats: "Formats: keynote (20 to 30 min), session (25 to 40 min), workshop, panel, fireside chat, podcast."
 stages: >-
   KubeCon + CloudNativeCon North America · Europe · India  /  Platform Engineering Day  /  Open Source

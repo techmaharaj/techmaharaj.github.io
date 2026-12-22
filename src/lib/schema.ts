@@ -7,7 +7,7 @@ export const personId = `${BASE}/#person`;
 export function sameAs(): string[] {
   const L = site.links as Record<string, string>;
   return [
-    L.linkedin, L.x, L.github, L.youtube, L.instagram, L.sessionize, L.credly,
+    L.linkedin, L.x, L.github, L.youtube, L.instagram, L.blog, L.sessionize, L.credly,
     'https://www.cncf.io/people/ambassadors/?p=atulpriya-sharma',
   ].filter(Boolean);
 }
@@ -19,14 +19,15 @@ export function personLd(image: string) {
       '@type': 'Person',
       '@id': personId,
       name: site.person,
-      alternateName: [site.alternateName, 'Atul', 'Techmaharaj'],
+      alternateName: [site.alternateName, 'Atul', 'Techmaharaj', 'Atul Maharaj'],
       jobTitle: site.jobTitle,
       worksFor: { '@type': 'Organization', name: site.employer, url: 'https://www.improving.com' },
       url: `${BASE}/`,
       image,
       homeLocation: { '@type': 'Place', name: site.location },
       sameAs: sameAs(),
-      knowsAbout: ['Platform engineering', 'Developer relations', 'AI agents on Kubernetes', 'Cloud native', 'Kubernetes', 'Developer experience'],
+      knowsAbout: ['Platform engineering', 'Developer relations', 'AI agents on Kubernetes', 'AI governance', 'DevOps', 'Cloud native', 'Kubernetes', 'Developer experience', 'Content strategy', 'Technical content creation', 'Community building'],
+      alumniOf: { '@type': 'Organization', name: 'Wipro' },
       award: ['Co-chair, KubeCon + CloudNativeCon India 2025', 'CNCF Ambassador'],
     },
     {

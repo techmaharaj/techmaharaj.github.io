@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, talks, ideas, badges, badgeTotal, upcoming, articles, fmtDate, roundDown, talkBySlug } from '../lib/data';
+import { site, talks, ideas, badges, badgeTotal, upcoming, articles, fmtDate, roundDown, talkBySlug, pcCount } from '../lib/data';
 import { getPosts } from '../lib/blog';
 import { headshotImage, headshotResponsive } from '../lib/images';
 import { personLd } from '../lib/schema';
@@ -34,7 +34,7 @@ const description = `${site.person} (${site.alternateName}) leads developer rela
   <header class="hero">
     <div class="copy">
       <div>
-        <div class="kicker">{site.name} · Developer Relations · Content GTM</div>
+        <div class="kicker">Developer Relations · Content GTM · Speaker</div>
         <h1>Atulpriya<br>Sharma</h1>
         <p class="role">I make platforms and AI tooling <em>easy to explain</em>, easy to adopt, and worth talking about.</p>
         <p class="lede">Maharaj to most of the cloud native community. I lead developer relations at Improving, write about platform engineering and how platforms should govern AI agents, and spend a lot of the year on conference stages.</p>
@@ -49,6 +49,7 @@ const description = `${site.person} (${site.alternateName}) leads developer rela
     <a href="https://cnpe.netlify.app"><span class="role">Co-chair</span><b>CNCF Platform Engineering TCG</b><span class="src">TCG site ↗</span></a>
     <a href="https://www.cncf.io/people/ambassadors/?p=atulpriya-sharma"><span class="role">Ambassador</span><b>CNCF, since 2023</b><span class="src">cncf.io ↗</span></a>
   </div>
+  <p class="meta" style="margin:12px 0 0">Organiser, Cloud Native Hyderabad (4,000+ members) · {pcCount} CNCF program committees · <a href="/about/">More about me →</a></p>
 </div>
 
 <div class="wrap">
@@ -57,7 +58,7 @@ const description = `${site.person} (${site.alternateName}) leads developer rela
     <div class="doors">
       <div class="door"><div><div class="n">01 · Teams</div><h3>Developer relations and content GTM</h3><p>DevRel programs, launch content and the technical story that gets an infrastructure or AI product picked up by the right community.</p></div><a href="/work-with-me/">How I work</a></div>
       <div class="door"><div><div class="n">02 · Organisers</div><h3>Keynotes, talks and panels</h3><p>Platform engineering, governing AI agents on Kubernetes, developer experience. Bios, headshots and recordings ready to download.</p></div><a href="/speaking/">Speaker kit</a></div>
-      <div class="door"><div><div class="n">03 · Practitioners</div><h3>Writing and demos</h3><p>{hasBlog ? 'Long-form posts here, demo' : 'Demo'} repos you can clone, and {articleCount} articles on Testkube, CNCF, The New Stack and others.</p></div><a href={writing.href}>{writing.label}</a></div>
+      <div class="door"><div><div class="n">03 · Content</div><h3>Content creation and strategy</h3><p>Technical content developers read and share, and the plan behind it. I've been writing since 2012, with {articleCount} articles on Testkube, Improving, CNCF and The New Stack.</p></div><a href="/speaking/content-creation/">How I approach content</a></div>
     </div>
   </section>
 </div>
@@ -69,11 +70,11 @@ const description = `${site.person} (${site.alternateName}) leads developer rela
     <div class="talkgrid">
       <a class="feature" href={`/talks/${feature.slug}/`}>
         {feature.thumbLarge && <img src={feature.thumbLarge} alt={`${site.person} presenting ${feature.shortTitle} at ${feature.event}`} width="640" height="360">}
-        <h3>{feature.title}</h3>
+        <h3>{feature.cleanTitle}</h3>
         <div class="meta">{feature.event}</div>
       </a>
       <ul class="tlist">
-        {rest.map((t) => <li><a href={`/talks/${t.slug}/`}>{t.title}</a><div class="meta">{t.event}</div></li>)}
+        {rest.map((t) => <li><a href={`/talks/${t.slug}/`}>{t.cleanTitle}</a><div class="meta">{t.event}</div></li>)}
       </ul>
     </div>
   </div>

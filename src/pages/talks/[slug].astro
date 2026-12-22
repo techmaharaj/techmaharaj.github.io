@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { talkLd } from '../../lib/schema';
-import { talks, relatedTalks, fmtDate, TYPE_LABEL, TOPIC_LABEL, site, type Talk } from '../../lib/data';
+import { talks, relatedTalks, fmtDate, TYPE_LABEL, TOPIC_LABEL, site, talkIntro, joinNames, type Talk } from '../../lib/data';
 
 export function getStaticPaths() {
   return talks.map((t) => ({ params: { slug: t.slug }, props: { talk: t } }));
@@ -11,10 +11,11 @@ const t = talk;
 const related = relatedTalks(t);
 const relatedTopic = t.topics.find((x) => related.some((r) => r.topics.includes(x)));
 const lengthMin = t.yt?.duration ? Math.round(t.yt.duration / 60) : undefined;
-const withNames = t.co_speakers.join(', ').replace(/, ([^,]*)$/, ' and $1');
+const withNames = joinNames(t.co_speakers);
+const intro = talkIntro(t);
 
 // Split the title so the part after the last space-separated phrase gets the accent, as in the mockup.
-const words = t.title.split(' ');
+const words = t.cleanTitle.split(' ');
 const tail = words.length > 4 ? words.splice(-2).join(' ') : '';
 const head = words.join(' ');
 
@@ -28,12 +29,12 @@ const resources = [
 const firstPara = t.abstractParas[0] ?? '';
 const descBase = firstPara
   ? `${site.person} at ${t.event}: ${firstPara}`
-  : `${TYPE_LABEL[t.type]} by ${site.person} at ${t.event}, ${fmtDate(t.date)}${t.video ? ', with the recording' : ''}.`;
+  : `${intro}${t.video ? ' Watch the recording and see related talks.' : ''}`;
 const description0 = descBase.length > 158 ? descBase.slice(0, 155).replace(/\s+\S*$/, '') + '...' : descBase;
 const description = description0;
 const jsonLd = talkLd(t, description, new URL(Astro.url.pathname, Astro.site).href);
 ---
-<Base title={t.title} description={description} jsonLd={jsonLd} image={t.thumbLarge} ogType={t.ytId ? 'video.other' : 'article'}>
+<Base title={`${t.cleanTitle} · ${TYPE_LABEL[t.type]} by ${site.person}`} description={description} jsonLd={jsonLd} image={t.thumbLarge} ogType={t.ytId ? 'video.other' : 'article'}>
 <div class="wrap">
   <header class="phead" style="border-bottom:0;padding-bottom:28px">
     <div class="crumbs"><a href="/">Home</a> / <a href="/talks/">Talks</a> / {t.year}</div>
@@ -56,18 +57,19 @@ const jsonLd = talkLd(t, description, new URL(Astro.url.pathname, Astro.site).hr
 
   <div class="tdetail">
     <article class="prose">
+      <p style="margin-top:0;font-size:1.15rem">{intro}</p>
       {t.abstractParas.length > 0 && (
         <Fragment>
-          <h2 style="margin-top:0">Abstract {t.abstractSource && <span class="src-tag">from {t.abstractSource}</span>}</h2>
+          <h2>Abstract {t.abstractSource && <span class="src-tag">from {t.abstractSource}</span>}</h2>
           {t.abstractParas.map((p) => <p>{p}</p>)}
         </Fragment>
       )}
       {!t.abstractParas.length && !t.video && (
-        <p style="margin-top:0">There's no public recording of this one. {resources.length ? 'The links below have the details.' : 'If you would like it at your event, send a request.'}</p>
+        <p>There's no public recording of this one. {resources.length ? 'The links below have the details.' : 'If you would like it at your event, send a request.'}</p>
       )}
       {resources.length > 0 && (
         <Fragment>
-          <h2 style={t.abstractParas.length ? undefined : 'margin-top:0'}>Resources</h2>
+          <h2>Resources</h2>
           <ul class="res">
             {resources.map((r) => <li><a href={r.href}>{r.label} <small>{r.site} ↗</small></a></li>)}
           </ul>
@@ -82,18 +84,18 @@ const jsonLd = talkLd(t, description, new URL(Astro.url.pathname, Astro.site).hr
         <div><dt>Format</dt><dd>{TYPE_LABEL[t.type]}</dd></div>
         {t.co_speakers.length > 0 && <div><dt>With</dt><dd>{withNames}</dd></div>}
         {lengthMin && <div><dt>Length</dt><dd>{lengthMin} min <span class="src-tag">YouTube</span></dd></div>}
-        {t.topics.length > 0 && <div><dt>Topics</dt><dd>{t.topics.map((x) => TOPIC_LABEL[x]).join(' · ')}</dd></div>}
+        {t.topics.length > 0 && <div><dt>Topics</dt><dd>{t.topics.map((x, i) => <Fragment>{i > 0 && ' · '}<a href={`/speaking/${x}/`}>{TOPIC_LABEL[x]}</a></Fragment>)}</dd></div>}
       </dl>
-      <a class="btn saf" href="/speaking/#request">Request this talk</a>
+      <a class="btn saf" href={`/speaking/${t.topics[0] ? `?topic=${t.topics[0]}` : ''}#request`}>Request this talk</a>
       {t.video && <a class="btn" href={t.video}>Watch on {t.host}</a>}
     </aside>
   </div>
 
   {related.length > 0 && relatedTopic && (
     <section class="sec" style="padding-top:0">
-      <div class="sec-head"><h2 style="font-size:2rem">More talks on <em>{TOPIC_LABEL[relatedTopic].toLowerCase().replace(/^ai/, 'AI')}</em></h2><a href="/talks/">All talks →</a></div>
+      <div class="sec-head"><h2 style="font-size:2rem">More talks on <em>{TOPIC_LABEL[relatedTopic].toLowerCase().replace(/^ai/, 'AI')}</em></h2><a href={`/speaking/${relatedTopic}/`}>All {TOPIC_LABEL[relatedTopic].toLowerCase().replace(/^ai/, 'AI')} talks →</a></div>
       <div class="ideas">
-        {related.map((r) => <div class="idea"><h3 style="font-style:normal;font-size:1.3rem"><a href={`/talks/${r.slug}/`} style="text-decoration:none">{r.title}</a></h3><p class="meta">{r.event}{r.date.length > 4 ? `, ${fmtDate(r.date)}` : r.event.includes(r.year) ? '' : `, ${r.year}`}</p></div>)}
+        {related.map((r) => <div class="idea"><h3 style="font-style:normal;font-size:1.3rem"><a href={`/talks/${r.slug}/`} style="text-decoration:none">{r.cleanTitle}</a></h3><p class="meta">{r.event}{r.date.length > 4 ? `, ${fmtDate(r.date)}` : r.event.includes(r.year) ? '' : `, ${r.year}`}</p></div>)}
       </div>
     </section>
   )}

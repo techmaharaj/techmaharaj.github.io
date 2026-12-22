@@ -1,0 +1,33 @@
+# About page copy. Other intro versions: techmaharaj-refresh/about-intro-versions.md
+# [text](url) makes a link. {talks} and {pc} are filled in at build time.
+intro: >-
+  My career started in 2014 as a tester at Wipro, clicking through web portals to find what broke. Twelve years
+  later I'm a Principal Developer Advocate at Improving, leading developer relations for our clients, and most of
+  the cloud native community knows me as Maharaj. The tester never really left.
+now:
+  - At Improving I lead DevRel strategy for our clients, which covers content, community and a lot of technical evangelism. I still build things, though. My homelab runs k3s, I write my own MCP servers, and every demo I show on stage is one I've built and broken more than once.
+  - I've spoken at every KubeCon since Chicago 2023, gave the [DX Is the New UX](/talks/dx-is-the-new-ux/) keynote at KubeCon India 2025, and keynoted KCD Sri Lanka, KCD New Delhi and KCD Gujarat. All {talks} talks, with recordings where they exist, are on the [talks page](/talks/).
+timeline:
+  - when: 2014 to 2021
+    where: Wipro
+    role: Software Engineer, then Senior Software Engineer
+    text: Joined as a software engineer, writing test automation in C# and building internal portals. As a senior engineer I ran the innovation charter for a global logistics account, which meant prototypes, hackathons, a few Android apps and pitching ideas to client CIOs.
+  - when: 2021 to 2025
+    where: InfraCloud
+    role: Developer Advocate, then Senior Developer Advocate
+    text: I led a team of developer advocates, planned the content across blogs and social media, and maintained the open source project Paralus all the way into the CNCF Sandbox.
+  - when: 2025 onwards
+    where: Improving
+    role: Principal Developer Advocate
+    text: InfraCloud was acquired by Improving in 2025. I lead developer relations for clients in platform engineering, cloud native and AI.
+community:
+  - Co-chair, [KubeCon + CloudNativeCon India 2025](https://www.cncf.io/announcements/2025/05/07/cncf-announces-speakers-and-sessions-for-kubecon-cloudnativecon-india/), the first time CNCF's flagship came to Hyderabad
+  - Co-chair, [CNCF Platform Engineering Technical Community Group](https://cnpe.netlify.app)
+  - Organiser, Cloud Native Hyderabad, with 4,000+ members and a meetup every month since January 2024
+  - "[CNCF Ambassador](https://www.cncf.io/people/ambassadors/?p=atulpriya-sharma) since 2023"
+  - Program committee member for {pc} CNCF events, including KubeCon Europe, North America, India and China
+  - Exam contributor, Certified Cloud Native Platform Engineering Associate
+  - Improving 100 Award, Technical Community Champion
+education: A B.Tech in Computer Science and a PGDM in Marketing. That mix is why I'm as happy debugging a Kubernetes operator with engineers in the morning as I am working on a content plan with a marketing team after lunch.
+offline: Outside work I've been blogging since 2012 at [socialmaharaj.com](https://socialmaharaj.com), mostly about vegetarian food and travel. Daily stories go up on [Instagram](https://instagram.com/atulmaharaj) (*and yes, Fridays are Friyaay*).
+contact: The [request form](/speaking/#request) is the quickest way to reach me about talks, events or DevRel work, and I reply within a week. You can also email me at [sharma.atulpriya@gmail.com](mailto:sharma.atulpriya@gmail.com) or find me on [LinkedIn](https://www.linkedin.com/in/atulpriyasharma/).

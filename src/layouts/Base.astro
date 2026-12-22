@@ -2,6 +2,7 @@
 import '../styles/site.css';
 import '../styles/extra.css';
 import { site } from '../lib/data';
+import { getPosts } from '../lib/blog';
 
 interface Props {
   title: string;
@@ -18,23 +19,25 @@ const pageTitle = fullTitle ? title : `${title} · ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image ?? '/og-default.png', Astro.site).href;
 const path = Astro.url.pathname;
+const hasPosts = (await getPosts()).length > 0;
+// Blog stays out of the nav until the first post exists.
 const nav: [string, string][] = [
-  ['/blog/', 'Blog'],
+  ...(hasPosts ? ([['/blog/', 'Blog']] as [string, string][]) : []),
   ['/talks/', 'Talks'],
   ['/articles/', 'Articles'],
   ['/speaking/', 'Speaker kit'],
   ['/work-with-me/', 'Work with me'],
+  ['/about/', 'About'],
 ];
 const L = site.links;
 const footerLinks = [
   ['LinkedIn', L.linkedin],
+  ['X', L.x],
   ['GitHub', L.github],
   ['YouTube', L.youtube],
-  ['X', L.x],
-  ['Instagram', L.instagram],
   ['Sessionize', L.sessionize],
   ['Credly', L.credly],
-  ['RSS', '/rss.xml'],
+  ['RSS', hasPosts ? '/rss.xml' : ''],
 ].filter(([, href]) => href);
 ---
 <!DOCTYPE html>

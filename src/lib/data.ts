@@ -6,6 +6,8 @@ import talksRaw from '../data/talks.yaml?raw';
 import articlesRaw from '../data/articles.yaml?raw';
 import ideasRaw from '../data/ideas.yaml?raw';
 import speakerRaw from '../data/speaker.yaml?raw';
+import topicsRaw from '../data/topics.yaml?raw';
+import aboutRaw from '../data/about.yaml?raw';
 import siteJson from '../data/site.json';
 import ytJson from '../data/generated/youtube.json';
 import sessJson from '../data/generated/sessionize.json';
@@ -47,7 +49,9 @@ export function fmtDate(d: string): string {
 /** Escapes HTML, then turns [text](url) into links. For short copy in data files. */
 export function inlineMd(s: string): string {
   const esc = nodash(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  return esc.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+  return esc
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
 }
 
 function parse(raw: string, file: string): unknown {
@@ -98,16 +102,22 @@ export const TYPE_LABEL: Record<TalkType, string> = {
 export const TYPE_PLURAL: Record<TalkType, string> = {
   keynote: 'Keynotes', talk: 'Talks', panel: 'Panels', webinar: 'Webinars', podcast: 'Podcasts', workshop: 'Workshops',
 };
-export const TOPIC_LABEL: Record<string, string> = {
-  'platform-engineering': 'Platform engineering',
-  'ai-agents': 'AI agents',
-  'security-governance': 'Security and governance',
-  'testing-reliability': 'Testing and reliability',
-  observability: 'Observability',
-  'developer-experience': 'Developer experience',
-  'service-mesh': 'Service mesh',
-  community: 'Community',
-};
+// ---------- topics (src/data/topics.yaml) ----------
+const TopicSchema = z
+  .object({
+    slug: z.string().regex(/^[a-z0-9-]+$/),
+    label: z.string(),
+    h1: z.string(),
+    seo_title: z.string(),
+    description: z.string(),
+    card: z.string(),
+    intro: z.array(z.string()),
+    show_articles: z.boolean().optional(),
+  })
+  .strict();
+export const topics = check(TopicSchema, parse(topicsRaw, 'src/data/topics.yaml'), 'src/data/topics.yaml');
+export type Topic = (typeof topics)[number];
+export const TOPIC_LABEL: Record<string, string> = Object.fromEntries(topics.map((t) => [t.slug, t.label]));
 
 const TalkSchema = z
   .object({
@@ -124,7 +134,7 @@ const TalkSchema = z
     abstract: optStr,
     co_speakers: z.array(z.string()).nullish().transform((v) => v ?? []),
     topics: z
-      .array(z.string().refine((t) => t in TOPIC_LABEL, (t) => ({ message: `unknown topic "${t}"; add it to TOPIC_LABEL in src/lib/data.ts` })))
+      .array(z.string().refine((t) => t in TOPIC_LABEL, (t) => ({ message: `unknown topic "${t}"; topics are the slugs in src/data/topics.yaml` })))
       .nullish()
       .transform((v) => v ?? []),
     slug: z.string().regex(/^[a-z0-9-]+$/).nullish().transform((v) => v ?? undefined),
@@ -134,6 +144,8 @@ const TalkSchema = z
 
 export type Talk = z.output<typeof TalkSchema> & {
   slug: string;
+  /** Title without "Keynote:", "[Keynote]" or "Panel:" in front; the type is shown separately. */
+  cleanTitle: string;
   year: string;
   shortTitle: string;
   ytId?: string;
@@ -216,6 +228,7 @@ export const talks: Talk[] = (() => {
       event: nodash(t.event),
       slug,
       year: t.date.slice(0, 4),
+      cleanTitle: nodash(t.title.replace(PREFIX, '')),
       shortTitle: nodash(t.title.replace(PREFIX, '').split(': ')[0]),
       ytId,
       thumb: t.thumbnail ?? (ytId ? `https://i.ytimg.com/vi/${ytId}/mqdefault.jpg` : undefined),
@@ -271,7 +284,7 @@ export const ideas = check(IdeaSchema, parse(ideasRaw, 'src/data/ideas.yaml'), '
 const SpeakerSchema = z
   .object({
     bios: z.object({ short: z.string(), medium: z.string(), long: z.string() }),
-    topics: z.array(z.object({ title: z.string(), text: z.string() })),
+    featured: z.array(z.string()),
     formats: z.string(),
     stages: z.string(),
     logistics: z.array(z.object({ label: z.string(), text: z.string() })),
@@ -295,3 +308,55 @@ export const upcoming: CalEvent[] = cal
   .map((e) => ({ ...e, title: nodash(e.title), location: e.location && nodash(e.location), note: e.note && nodash(e.note) }));
 
 export const headshot = (w = 900) => `https://drive.google.com/thumbnail?id=${site.headshotDriveId}&sz=w${w}`;
+
+// ---------- derived numbers and helpers for copy ----------
+/** CNCF program committees he has sat on, counted from his Credly badges. */
+export const pcCount = badges.filter((b) => /program committee/i.test(b.name)).length;
+
+/** Fills {talks}, {articles} and {pc} in copy from the data files. */
+export function fill(text: string): string {
+  return text
+    .replaceAll('{talks}', String(talks.length))
+    .replaceAll('{articles}', String(articles.length))
+    .replaceAll('{pc}', String(pcCount));
+}
+export const md = (text: string) => inlineMd(fill(text));
+
+export const joinNames = (names: string[]) => names.join(', ').replace(/, ([^,]*)$/, ' and $1');
+
+const VERB: Record<TalkType, string> = {
+  keynote: 'gave this keynote',
+  talk: 'gave this talk',
+  panel: 'spoke on this panel',
+  webinar: 'presented this webinar',
+  podcast: 'was a guest on this episode',
+  workshop: 'ran this workshop',
+};
+
+/** One factual sentence for the top of every talk page, built from its data. */
+export function talkIntro(t: Talk): string {
+  const verb = t.type === 'keynote' && /panel|roundtable/i.test(t.title) ? 'spoke on this keynote panel' : VERB[t.type];
+  const when = t.date.length === 10 ? ` on ${fmtDate(t.date)}` : t.date.length === 7 ? ` in ${fmtDate(t.date)}` : t.event.includes(t.year) ? '' : ` in ${t.year}`;
+  const withs = t.co_speakers.length ? `, with ${joinNames(t.co_speakers)}` : '';
+  return `${site.person} ${verb} at ${t.event}${when}${withs}.`;
+}
+
+export const talksOn = (slug: string) => talks.filter((t) => t.topics.includes(slug));
+
+// ---------- about page ----------
+const AboutSchema = z
+  .object({
+    intro: z.string(),
+    now: z.array(z.string()),
+    timeline: z.array(z.object({ when: z.string(), where: z.string(), role: z.string(), text: z.string() })),
+    community: z.array(z.string()),
+    education: z.string(),
+    offline: z.string(),
+    contact: z.string(),
+  })
+  .strict();
+export const about = (() => {
+  const r = AboutSchema.safeParse(parse(aboutRaw, 'src/data/about.yaml'));
+  if (!r.success) throw new Error(`src/data/about.yaml: ${r.error.issues.map((x) => `${x.path.join('.')}: ${x.message}`).join('; ')}`);
+  return r.data;
+})();

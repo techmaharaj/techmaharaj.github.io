@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { talks, talksByYear, TALK_TYPES, TYPE_LABEL, TYPE_PLURAL, site } from '../../lib/data';
+import TalkRow from '../../components/TalkRow.astro';
+import { talks, talksByYear, TALK_TYPES, TYPE_PLURAL, topics, site } from '../../lib/data';
 
 const count = (t: string) => talks.filter((x) => x.type === t).length;
 const present = TALK_TYPES.filter((t) => count(t) > 0);
@@ -23,23 +24,21 @@ const stats: [number, string][] = [
     {stats.map(([n, label]) => <div><b>{n}</b><span>{label}</span></div>)}
   </div>
 
-  <div class="filters" id="filters">
-    <button class="chip on" data-f="all">All</button>
+  <div class="filters" id="filters" style="margin-bottom:10px">
+    <button class="chip on" data-f="all">All formats</button>
     {present.map((t) => <button class="chip" data-f={t}>{TYPE_PLURAL[t]}</button>)}
   </div>
+  <div class="filters" id="tfilters" style="margin-top:0">
+    <button class="chip on" data-t="all">All topics</button>
+    {topics.map((t) => <button class="chip" data-t={t.slug}>{t.label}</button>)}
+  </div>
+  <p class="meta" id="topiclink" style="margin:-12px 0 8px;min-height:1.4em"></p>
 
   <div id="list">
     {talksByYear().map(([year, list]) => (
       <Fragment>
         <h2 class="year">{year}</h2>
-        {list.map((t) => (
-          <div class="trow" data-type={t.type}>
-            {t.thumb ? <img src={t.thumb} alt="" loading="lazy" width="150" height="84"> : <div class="norec">no recording</div>}
-            <a class="t" href={`/talks/${t.slug}/`}>{t.title}</a>
-            <span class="ev meta">{t.event}{t.co_speakers.length > 0 && ` · with ${t.co_speakers.join(', ').replace(/, ([^,]*)$/, ' and $1')}`}</span>
-            <span class={t.type === 'keynote' ? 'type key' : 'type'}>{TYPE_LABEL[t.type]}</span>
-          </div>
-        ))}
+        {list.map((t) => <TalkRow talk={t} />)}
       </Fragment>
     ))}
   </div>
@@ -52,23 +51,36 @@ const stats: [number, string][] = [
     </div>
   </section>
 </div>
-<script>
-  const filters = document.getElementById('filters');
-  filters?.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.chip');
-    if (!b) return;
-    document.querySelectorAll<HTMLButtonElement>('.chip').forEach((c) => c.classList.toggle('on', c === b));
-    const f = b.dataset.f;
-    document.querySelectorAll<HTMLElement>('.trow').forEach((r) => (r.style.display = f === 'all' || r.dataset.type === f ? '' : 'none'));
-    document.querySelectorAll<HTMLElement>('.year').forEach((y) => {
-      let n = y.nextElementSibling as HTMLElement | null;
+<script define:vars={{ topicNames: Object.fromEntries(topics.map((t) => [t.slug, t.label])) }}>
+  let f = 'all';
+  let topic = 'all';
+  const apply = () => {
+    document.querySelectorAll('#filters .chip').forEach((c) => c.classList.toggle('on', c.dataset.f === f));
+    document.querySelectorAll('#tfilters .chip').forEach((c) => c.classList.toggle('on', c.dataset.t === topic));
+    const link = document.getElementById('topiclink');
+    if (link) link.innerHTML = topic === 'all' ? '' : `More on this topic: <a href="/speaking/${topic}/">${topicNames[topic]} talks and how to book one</a>`;
+    document.querySelectorAll('.trow').forEach((r) => {
+      const okType = f === 'all' || r.dataset.type === f;
+      const okTopic = topic === 'all' || (r.dataset.topics || '').split(' ').includes(topic);
+      r.style.display = okType && okTopic ? '' : 'none';
+    });
+    document.querySelectorAll('.year').forEach((y) => {
+      let n = y.nextElementSibling;
       let any = false;
       while (n && !n.classList.contains('year')) {
         if (n.style.display !== 'none') any = true;
-        n = n.nextElementSibling as HTMLElement | null;
+        n = n.nextElementSibling;
       }
       y.style.display = any ? '' : 'none';
     });
+  };
+  document.getElementById('filters')?.addEventListener('click', (e) => {
+    const b = e.target.closest('.chip');
+    if (b) { f = b.dataset.f; apply(); }
+  });
+  document.getElementById('tfilters')?.addEventListener('click', (e) => {
+    const b = e.target.closest('.chip');
+    if (b) { topic = b.dataset.t; apply(); }
   });
 </script>
 </Base>

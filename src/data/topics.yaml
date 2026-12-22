@@ -1,0 +1,59 @@
+# Speaking topics. Each one gets a page at /speaking/<slug>/ and a card in the speaker kit.
+# Tag talks with these slugs in talks.yaml (topics: [...]).
+# {talks}, {articles} and {pc} (CNCF program committees, from Credly) are filled in at build time.
+# [text](url) makes a link.
+- slug: platform-engineering
+  label: Platform engineering
+  h1: Platform engineering
+  seo_title: Platform engineering speaker
+  description: Talks by Atulpriya Sharma on platform engineering, golden paths, internal developer platforms, platform adoption and platform economics. Keynotes, sessions and panels.
+  card: Golden paths, abstraction debt, platform economics, and why adoption is the real metric.
+  intro:
+    - "Most of my platform engineering talks are about adoption: why developers pick one golden path and route around another, when an abstraction starts charging interest, and what a platform team should measure when the usage numbers look fine but developers are unhappy."
+    - I co-chair the CNCF Platform Engineering Technical Community Group and contributed to the Certified Cloud Native Platform Engineering Associate exam, and I've spoken at Platform Engineering Day in Europe and North America. Every talk below can be reshaped for your audience.
+- slug: devops
+  label: DevOps
+  h1: DevOps, testing and reliability
+  seo_title: DevOps and Kubernetes testing speaker
+  description: Talks by Atulpriya Sharma on DevOps on Kubernetes, covering testing, chaos engineering, reliability, observability, service mesh and cluster access.
+  card: Testing on Kubernetes, chaos and reliability, observability and service mesh, with live demos.
+  intro:
+    - "I started out testing web portals at Wipro, and it shows: my DevOps talks usually begin with something breaking. They cover testing on Kubernetes, chaos engineering, observability, service mesh reliability and keeping cluster access under control."
+    - Most come with a live demo I've built and broken a few times before it ever reaches a stage, which makes them a good fit for KCDs, DevOpsDays and meetups where people want something they can try afterwards.
+- slug: developer-experience
+  label: Developer experience
+  h1: Developer experience
+  seo_title: Developer experience speaker
+  description: Talks by Atulpriya Sharma on developer experience as a business lever, developer productivity, DORA and the friction that slows engineering teams down.
+  card: How technical friction shows up in revenue, hiring and churn. From the KubeCon India keynote, [DX Is the New UX](/talks/dx-is-the-new-ux/).
+  intro:
+    - Developer experience tends to get filed under nice-to-have. In my KubeCon India 2025 keynote, [DX Is the New UX](/talks/dx-is-the-new-ux/), I argued it belongs much closer to the business numbers, because the friction developers hit today turns into lost revenue, harder hiring and churn later.
+    - "These talks work for rooms with engineers and the people who fund them: what good developer experience looks like, how to measure productivity without gaming it, and where platforms and AI tools help or get in the way."
+- slug: ai
+  label: AI agents and governance
+  h1: AI agents and AI governance on Kubernetes
+  seo_title: AI agents and AI governance speaker
+  description: Talks by Atulpriya Sharma on running and governing AI agents on Kubernetes, covering agent identity and permissions, policy, MCP and the platform team's role in AI.
+  card: Identity, accountability and policy for agents on Kubernetes. [The Prompt Layer](/talks/the-prompt-layer/), [Your Most Privileged User Isn't Human](/talks/your-most-privileged-user-isnt-human/).
+  intro:
+    - "AI agents now call APIs, open pull requests and change infrastructure, so someone has to decide what they're allowed to do and who answers for it when they get it wrong. My talks make the case that the platform team should own that, using tools most teams already run: Kubernetes RBAC, Kyverno policies, OpenTelemetry and MCP."
+    - I gave [The Prompt Layer](/talks/the-prompt-layer/) on the KubeCon North America 2026 main track and [Your Most Privileged User Isn't Human](/talks/your-most-privileged-user-isnt-human/) at Open Source SecurityCon Europe 2026, and the demos run on my own homelab, k3s and MCP servers included.
+- slug: community
+  label: Community
+  h1: Community, CFPs and conference careers
+  seo_title: Community and CFP speaker
+  description: Talks by Atulpriya Sharma on building cloud native communities, writing CFPs that get accepted and growing a conference speaking career.
+  card: CFPs, program committees and running a community group, from someone who has sat on both sides.
+  intro:
+    - I organise Cloud Native Hyderabad, which has grown past 4,000 members with a meetup every month since January 2024, and I co-chaired KubeCon + CloudNativeCon India 2025. I've also sat on {pc} CNCF program committees, including reading 130 abstracts in a week for one KubeCon track, so I've seen what makes an abstract stand out from the reviewer's side.
+    - "These sessions are for first-time speakers, community organisers and anyone aiming for a KubeCon stage: how the CFP process works, what reviewers look for and how to keep a community group going after the first few meetups."
+- slug: content-creation
+  label: Content creation
+  h1: Content creation and strategy
+  seo_title: Content creation and strategy speaker
+  description: Talks and workshops by Atulpriya Sharma on technical content creation and content strategy for developer audiences, from writing online since 2012.
+  card: Technical content developers read and share, and the plan behind it, from someone blogging since 2012.
+  show_articles: true
+  intro:
+    - I've been writing online since 2012, first on my own blog and then for Testkube, Improving, CNCF and The New Stack. At work I plan the content behind developer relations programs, deciding what gets written, who it's for and how a single talk can turn into a post, a demo and a thread.
+    - My talks cover turning engineering work into content developers trust, building a content plan for a technical product and growing a personal voice that doesn't read like a marketing account. Some of the articles are below as samples.

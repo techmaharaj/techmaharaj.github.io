@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { site, speaker, talks, inlineMd, wordCount } from '../../lib/data';
+import { site, speaker, talks, topics, talksOn, talkBySlug, md, wordCount, type Talk } from '../../lib/data';
 import { headshotResponsive } from '../../lib/images';
 
 const id = site.headshotDriveId;
@@ -11,13 +11,13 @@ const bios = [
   ['medium', 'Medium', speaker.bios.medium],
   ['long', 'Long', speaker.bios.long],
 ] as const;
+const featured = speaker.featured.map((s) => talkBySlug(s)).filter((t): t is Talk => Boolean(t));
 const select = (name: string, label: string, options: string[]) => ({ name, label, options });
 const selects = [
   select('kind', 'What are you looking for?', ['Keynote', 'Session talk', 'Panel', 'Workshop', 'Webinar or podcast', 'Internal / team session', 'Advisory or consulting']),
-  select('topic', 'Topic', ['AI governance on platforms', 'Platform engineering', 'Developer experience', 'Community and CFPs', 'Something else']),
 ];
 ---
-<Base title={`Speaker kit: bio, headshots and talk topics · ${site.person}`} description={`Invite ${site.person} to speak. Download bios and headshots, see talk topics on platform engineering and AI governance, and send a speaking request.`}>
+<Base title={`Speaker kit: bio, headshots and talk topics · ${site.person}`} description={`Invite ${site.person} to speak. Download bios and headshots, see talk topics on platform engineering, AI agents, DevOps, developer experience, community and content strategy, and send a request.`}>
 <div class="wrap">
   <header class="phead">
     <div class="crumbs"><a href="/">Home</a> / Speaker kit</div>
@@ -28,6 +28,7 @@ const selects = [
 
   <div class="kitgrid">
     <ul class="kitnav">
+      <li><a href="#watch">Watch first</a></li>
       <li><a href="#headshots">Headshots</a></li>
       <li><a href="#bios">Bios</a></li>
       <li><a href="#topics">Topics</a></li>
@@ -37,6 +38,20 @@ const selects = [
     </ul>
 
     <div>
+      <div class="block" id="watch">
+        <h2>Watch me first</h2>
+        <p style="margin:0 0 18px">Three recordings that show how I work on stage. Every other talk is on the <a href="/talks/">talks page</a>.</p>
+        <div class="ideas" style="border-top:0">
+          {featured.map((t) => (
+            <a class="idea" href={`/talks/${t.slug}/`} style="text-decoration:none">
+              {t.thumb && <img src={t.thumb} alt="" loading="lazy" width="320" height="180" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--ink);display:block;margin-bottom:10px">}
+              <h3 style="font-style:normal;font-size:1.2rem;margin:0 0 4px">{t.cleanTitle}</h3>
+              <p class="meta" style="margin:0">{t.type === 'keynote' ? 'Keynote · ' : ''}{t.event}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+
       <div class="block" id="headshots">
         <h2>Headshots</h2>
         <div style="display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start">
@@ -61,7 +76,13 @@ const selects = [
       <div class="block" id="topics">
         <h2>What I speak about</h2>
         <div class="topics">
-          {speaker.topics.map((t) => <div class="topic"><h3>{t.title}</h3><p set:html={inlineMd(t.text)} /></div>)}
+          {topics.map((t) => (
+            <div class="topic">
+              <h3><a href={`/speaking/${t.slug}/`} style="text-decoration:none">{t.h1}</a></h3>
+              <p set:html={md(t.card)} />
+              <p class="meta" style="margin-top:4px"><a href={`/speaking/${t.slug}/`}>{talksOn(t.slug).length ? `${talksOn(t.slug).length} talks on this topic` : 'More on this topic'} →</a></p>
+            </div>
+          ))}
         </div>
         <p class="note" style="margin-top:16px">{speaker.formats}</p>
       </div>
@@ -91,6 +112,7 @@ const selects = [
             {selects.map((s) => (
               <div><label for={`f-${s.name}`}>{s.label}</label><select id={`f-${s.name}`} name={s.name}>{s.options.map((o) => <option>{o}</option>)}</select></div>
             ))}
+            <div><label for="f-topic">Topic</label><select id="f-topic" name="topic">{topics.map((t) => <option data-slug={t.slug}>{t.h1}</option>)}<option>Something else</option></select></div>
             <div><label for="f-dates">Date(s)</label><input id="f-dates" name="dates" maxlength="120" placeholder="14 May 2027"></div>
             <div><label for="f-format">In person or virtual</label><select id="f-format" name="format"><option>In person</option><option>Virtual</option><option>Either</option></select></div>
             <div><label for="f-audience">Expected audience</label><select id="f-audience" name="audience"><option>Under 50</option><option>50 to 200</option><option>200 to 1,000</option><option>1,000+</option></select></div>
@@ -149,6 +171,14 @@ const selects = [
     if (btn) btn.disabled = false;
     status.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
+
+  // /speaking/?topic=<slug>#request pre-selects that topic.
+  const wanted = new URLSearchParams(location.search).get('topic');
+  const topicSelect = document.getElementById('f-topic') as HTMLSelectElement | null;
+  if (wanted && topicSelect) {
+    const i = [...topicSelect.options].findIndex((o) => o.dataset.slug === wanted);
+    if (i >= 0) topicSelect.selectedIndex = i;
+  }
 
   document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((b) => {
     b.addEventListener('click', async () => {
