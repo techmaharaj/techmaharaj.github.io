@@ -136,3 +136,21 @@ dialog.modal[open]{display:flex;flex-direction:column}
 @media (max-width:900px){
   .cards.two,.cards.three{grid-template-columns:1fr}
 }
+
+/* Narrow screens: grid cells may shrink below their longest word, and long words wrap,
+   so nothing pushes the page wider than the phone. */
+.hero>*,.proof>*,.doors>*,.two>*,.talkgrid>*,.ideas>*,.cards>*,.kitgrid>*,.tdetail>*,.stats>*,.reqs>*,form.req>*,.trow>*,.arow>*,.cal li>*{min-width:0}
+h1,h2,h3,.proof b,.card,.trow .t,.arow a{overflow-wrap:break-word}
+@media (max-width:900px){
+  .kitgrid{grid-template-columns:1fr!important}
+}
+@media (max-width:600px){
+  .proof a:not(.big) b{font-size:1.15rem}
+  .proof a{padding:14px 14px}
+  .proof a.big b.num{font-size:3rem}
+  .hero h1{font-size:2.6rem}
+  .hero .pic{height:min(80vw,360px)}
+  .two{gap:32px}
+  .cal li{grid-template-columns:84px 1fr;gap:12px}
+  .ctabox form.req{grid-template-columns:1fr}
+}
