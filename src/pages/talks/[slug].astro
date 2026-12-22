@@ -1,0 +1,115 @@
+---
+import Base from '../../layouts/Base.astro';
+import { talks, relatedTalks, fmtDate, TYPE_LABEL, TOPIC_LABEL, site, type Talk } from '../../lib/data';
+
+export function getStaticPaths() {
+  return talks.map((t) => ({ params: { slug: t.slug }, props: { talk: t } }));
+}
+const { talk } = Astro.props as { talk: Talk };
+const t = talk;
+const related = relatedTalks(t);
+const relatedTopic = t.topics.find((x) => related.some((r) => r.topics.includes(x)));
+const lengthMin = t.yt?.duration ? Math.round(t.yt.duration / 60) : undefined;
+const withNames = t.co_speakers.join(', ').replace(/, ([^,]*)$/, ' and $1');
+
+// Split the title so the part after the last space-separated phrase gets the accent, as in the mockup.
+const words = t.title.split(' ');
+const tail = words.length > 4 ? words.splice(-2).join(' ') : '';
+const head = words.join(' ');
+
+const resources = [
+  t.repo && { href: t.repo, label: `Demo repo: ${t.repo.replace(/^https:\/\/github\.com\/[^/]+\//, '')}`, site: 'GitHub' },
+  t.slides && { href: t.slides, label: 'Slides', site: new URL(t.slides).hostname.replace(/^www\./, '') },
+  t.sessionizeUrl && { href: t.sessionizeUrl, label: 'Official session page', site: 'Sessionize' },
+  t.event_url && { href: t.event_url, label: 'Event page', site: new URL(t.event_url).hostname.replace(/^www\./, '') },
+].filter((x): x is { href: string; label: string; site: string } => Boolean(x));
+
+const firstPara = t.abstractParas[0] ?? '';
+const descBase = firstPara
+  ? `${site.person} at ${t.event}: ${firstPara}`
+  : `${TYPE_LABEL[t.type]} by ${site.person} at ${t.event}, ${fmtDate(t.date)}${t.video ? ', with the recording' : ''}.`;
+const description = descBase.length > 158 ? descBase.slice(0, 155).replace(/\s+\S*$/, '') + '...' : descBase;
+---
+<Base title={t.title} description={description} image={t.thumbLarge} ogType={t.ytId ? 'video.other' : 'article'}>
+<div class="wrap">
+  <header class="phead" style="border-bottom:0;padding-bottom:28px">
+    <div class="crumbs"><a href="/">Home</a> / <a href="/talks/">Talks</a> / {t.year}</div>
+    <div class="kicker" style="margin-top:22px">{t.event} · {TYPE_LABEL[t.type]}</div>
+    <h1 style="font-size:3.4rem;max-width:18em">{head} {tail && <em style="color:var(--saffron)">{tail}</em>}</h1>
+    <p class="meta" style="font-size:1rem">{site.person}{t.co_speakers.length > 0 && ` with ${withNames}`} · {fmtDate(t.date)}</p>
+  </header>
+
+  {t.ytId ? (
+    <a class="video" href={t.video} data-yt={t.ytId} aria-label={`Play ${t.title}`}>
+      <img src={t.thumbLarge} alt={`${site.person} presenting ${t.shortTitle} at ${t.event}`} width="1280" height="720">
+      <div class="play"><span>▶</span></div>
+    </a>
+  ) : t.video && t.thumb ? (
+    <a class="video" href={t.video}>
+      <img src={t.thumb} alt={`${t.title} on ${t.host}`} width="1280" height="720">
+      <div class="play"><span>▶</span></div>
+    </a>
+  ) : null}
+
+  <div class="tdetail">
+    <article class="prose">
+      {t.abstractParas.length > 0 && (
+        <Fragment>
+          <h2 style="margin-top:0">Abstract {t.abstractSource && <span class="src-tag">from {t.abstractSource}</span>}</h2>
+          {t.abstractParas.map((p) => <p>{p}</p>)}
+        </Fragment>
+      )}
+      {!t.abstractParas.length && !t.video && (
+        <p style="margin-top:0">There's no public recording of this one. {resources.length ? 'The links below have the details.' : 'If you would like it at your event, send a request.'}</p>
+      )}
+      {resources.length > 0 && (
+        <Fragment>
+          <h2 style={t.abstractParas.length ? undefined : 'margin-top:0'}>Resources</h2>
+          <ul class="res">
+            {resources.map((r) => <li><a href={r.href}>{r.label} <small>{r.site} ↗</small></a></li>)}
+          </ul>
+        </Fragment>
+      )}
+    </article>
+
+    <aside class="aside">
+      <dl>
+        <div><dt>Event</dt><dd>{t.event}</dd></div>
+        <div><dt>Date</dt><dd>{fmtDate(t.date)}</dd></div>
+        <div><dt>Format</dt><dd>{TYPE_LABEL[t.type]}</dd></div>
+        {t.co_speakers.length > 0 && <div><dt>With</dt><dd>{withNames}</dd></div>}
+        {lengthMin && <div><dt>Length</dt><dd>{lengthMin} min <span class="src-tag">YouTube</span></dd></div>}
+        {t.topics.length > 0 && <div><dt>Topics</dt><dd>{t.topics.map((x) => TOPIC_LABEL[x]).join(' · ')}</dd></div>}
+      </dl>
+      <a class="btn saf" href="/speaking/#request">Request this talk</a>
+      {t.video && <a class="btn" href={t.video}>Watch on {t.host}</a>}
+    </aside>
+  </div>
+
+  {related.length > 0 && relatedTopic && (
+    <section class="sec" style="padding-top:0">
+      <div class="sec-head"><h2 style="font-size:2rem">More talks on <em>{TOPIC_LABEL[relatedTopic].toLowerCase().replace(/^ai/, 'AI')}</em></h2><a href="/talks/">All talks →</a></div>
+      <div class="ideas">
+        {related.map((r) => <div class="idea"><h3 style="font-style:normal;font-size:1.3rem"><a href={`/talks/${r.slug}/`} style="text-decoration:none">{r.title}</a></h3><p class="meta">{r.event}, {fmtDate(r.date)}</p></div>)}
+      </div>
+    </section>
+  )}
+</div>
+<script>
+  // The YouTube player loads only when clicked: faster page, no YouTube cookies until then.
+  document.querySelectorAll<HTMLAnchorElement>('a.video[data-yt]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1`;
+      f.title = a.getAttribute('aria-label') ?? 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      const box = document.createElement('div');
+      box.className = 'video';
+      box.appendChild(f);
+      a.replaceWith(box);
+    });
+  });
+</script>
+</Base>

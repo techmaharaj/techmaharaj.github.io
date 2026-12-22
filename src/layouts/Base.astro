@@ -1,0 +1,84 @@
+---
+import '../styles/site.css';
+import '../styles/extra.css';
+import { site } from '../lib/data';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Use the title as given, without " · Techmaharaj" after it. */
+  fullTitle?: boolean;
+  image?: string;
+  ogType?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { title, description, fullTitle = false, image, ogType = 'website', jsonLd, noindex = false } = Astro.props;
+const pageTitle = fullTitle ? title : `${title} · ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image ?? '/og-default.png', Astro.site).href;
+const path = Astro.url.pathname;
+const nav: [string, string][] = [
+  ['/blog/', 'Blog'],
+  ['/talks/', 'Talks'],
+  ['/articles/', 'Articles'],
+  ['/speaking/', 'Speaker kit'],
+  ['/work-with-me/', 'Work with me'],
+];
+const L = site.links;
+const footerLinks = [
+  ['LinkedIn', L.linkedin],
+  ['GitHub', L.github],
+  ['YouTube', L.youtube],
+  ['X', L.x],
+  ['Instagram', L.instagram],
+  ['Sessionize', L.sessionize],
+  ['Credly', L.credly],
+  ['RSS', '/rss.xml'],
+].filter(([, href]) => href);
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{pageTitle}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+{noindex && <meta name="robots" content="noindex">}
+<meta property="og:site_name" content={site.name}>
+<meta property="og:type" content={ogType}>
+<meta property="og:title" content={pageTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={ogImage}>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title={`${site.name} blog`} href="/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+<slot name="head" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <nav class="top">
+    <a class="name" href="/"><i></i>{site.name}</a>
+    <ul>
+      {nav.map(([href, label]) => <li><a class={path.startsWith(href) ? 'on' : undefined} href={href}>{label}</a></li>)}
+    </ul>
+  </nav>
+</div>
+<main id="main">
+  <slot />
+</main>
+<footer class="site">
+  <div class="wrap">
+    <span class="big">{site.name}</span><span style="font-size:.85rem">{site.person} · {site.location}</span>
+    <ul>{footerLinks.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+  </div>
+</footer>
+</body>
+</html>

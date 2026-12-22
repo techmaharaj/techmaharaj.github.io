@@ -1,0 +1,136 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site, speaker, talks, inlineMd, wordCount, headshot } from '../../lib/data';
+
+const id = site.headshotDriveId;
+const download = `https://drive.google.com/uc?export=download&id=${id}`;
+const bios = [
+  ['short', 'Short', speaker.bios.short],
+  ['medium', 'Medium', speaker.bios.medium],
+  ['long', 'Long', speaker.bios.long],
+] as const;
+const select = (name: string, label: string, options: string[]) => ({ name, label, options });
+const selects = [
+  select('kind', 'What are you looking for?', ['Keynote', 'Session talk', 'Panel', 'Workshop', 'Webinar or podcast', 'Internal / team session', 'Advisory or consulting']),
+  select('topic', 'Topic', ['AI governance on platforms', 'Platform engineering', 'Developer experience', 'Community and CFPs', 'Something else']),
+];
+---
+<Base title={`Speaker kit: bio, headshots and talk topics · ${site.person}`} description={`Invite ${site.person} to speak. Download bios and headshots, see talk topics on platform engineering and AI governance, and send a speaking request.`}>
+<div class="wrap">
+  <header class="phead">
+    <div class="crumbs"><a href="/">Home</a> / Speaker kit</div>
+    <h1>Speaker <em class="serif" style="color:var(--saffron)">kit</em></h1>
+    <p>Everything an organiser needs in one place: bios in three lengths, headshots, the topics I speak on and how to book me. Take what you need, no need to ask.</p>
+    <div style="display:flex;gap:12px;margin-top:26px;flex-wrap:wrap"><a class="btn saf" href="#request">Send a speaking request</a></div>
+  </header>
+
+  <div class="kitgrid">
+    <ul class="kitnav">
+      <li><a href="#headshots">Headshots</a></li>
+      <li><a href="#bios">Bios</a></li>
+      <li><a href="#topics">Topics</a></li>
+      <li><a href="#stages">Past stages</a></li>
+      <li><a href="#logistics">Logistics</a></li>
+      <li><a href="#request">Request</a></li>
+    </ul>
+
+    <div>
+      <div class="block" id="headshots">
+        <h2>Headshots</h2>
+        <div style="display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start">
+          <div class="shot"><img src={headshot(800)} alt={`${site.person} headshot`} width="560" height="700" loading="lazy" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover"><div class="cap"><span>Headshot · full resolution</span><a href={download}>Download</a></div></div>
+          <div>
+            <p style="margin:0 0 14px">Use it for event pages, social posts and printed schedules. Cropping is fine; please don't apply filters.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ink" href={download}>Download headshot</a><a class="btn" href={`https://drive.google.com/file/d/${id}/view`}>Open in Google Drive</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block" id="bios">
+        <h2>Bios</h2>
+        {bios.map(([key, label, text]) => (
+          <div class="bio">
+            <header><b>{label} · {wordCount(text)} words</b><span style="display:flex;gap:8px"><button class="btn sm" type="button" data-copy={`bio-${key}`}>Copy</button><a class="btn sm" href={`/speaking/bio-${key}.txt`} download>.txt</a></span></header>
+            <p id={`bio-${key}`}>{text}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="block" id="topics">
+        <h2>What I speak about</h2>
+        <div class="topics">
+          {speaker.topics.map((t) => <div class="topic"><h3>{t.title}</h3><p set:html={inlineMd(t.text)} /></div>)}
+        </div>
+        <p class="note" style="margin-top:16px">{speaker.formats}</p>
+      </div>
+
+      <div class="block" id="stages">
+        <h2>Past stages</h2>
+        <p style="font-family:'Newsreader',serif;font-size:1.25rem;line-height:1.6;margin:0">{speaker.stages}</p>
+        <p style="margin-top:16px"><a href="/talks/">See all {talks.length} talks →</a></p>
+      </div>
+
+      <div class="block" id="logistics">
+        <h2>Logistics</h2>
+        <div class="reqs">
+          {speaker.logistics.map((l) => <div><b>{l.label}</b>{l.text}</div>)}
+        </div>
+      </div>
+
+      <div id="request">
+        <h2 style="font-size:2.1rem;margin-bottom:8px">Send a request</h2>
+        <p style="margin:0 0 22px;color:#433c33">You'll get a confirmation email straight away, and a reply from me within a week.</p>
+        <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:36px">
+          <form class="req" id="reqform" method="post" action="/api/request">
+            <div><label for="f-name">Your name</label><input id="f-name" name="name" required maxlength="120" autocomplete="name"></div>
+            <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" required maxlength="200" autocomplete="email"></div>
+            <div><label for="f-org">Event or company</label><input id="f-org" name="org" required maxlength="200" autocomplete="organization"></div>
+            <div><label for="f-site">Event website</label><input id="f-site" name="website" type="url" maxlength="300" placeholder="https://"></div>
+            {selects.map((s) => (
+              <div><label for={`f-${s.name}`}>{s.label}</label><select id={`f-${s.name}`} name={s.name}>{s.options.map((o) => <option>{o}</option>)}</select></div>
+            ))}
+            <div><label for="f-dates">Date(s)</label><input id="f-dates" name="dates" maxlength="120" placeholder="14 May 2027"></div>
+            <div><label for="f-format">In person or virtual</label><select id="f-format" name="format"><option>In person</option><option>Virtual</option><option>Either</option></select></div>
+            <div><label for="f-audience">Expected audience</label><select id="f-audience" name="audience"><option>Under 50</option><option>50 to 200</option><option>200 to 1,000</option><option>1,000+</option></select></div>
+            <div><label for="f-budget">Travel and honorarium</label><select id="f-budget" name="budget"><option>Flights + 2 nights covered</option><option>Travel + honorarium</option><option>Community event, no budget</option><option>Not applicable (virtual)</option></select></div>
+            <div class="full"><label for="f-msg">Anything else</label><textarea id="f-msg" name="message" rows="4" maxlength="4000" placeholder="Who's in the room and what should they leave with?"></textarea></div>
+            <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="company_url" tabindex="-1" autocomplete="off"></div>
+            {site.turnstileSiteKey && <div class="full"><div class="cf-turnstile" data-sitekey={site.turnstileSiteKey}></div></div>}
+            <div class="fstatus" id="fstatus" role="status" aria-live="polite"></div>
+            <div class="full" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span class="note">{site.turnstileSiteKey ? 'Protected by Cloudflare Turnstile' : ''}</span><button class="btn ink" type="submit">Send request</button></div>
+          </form>
+          <div>
+            {site.booking.call && (
+              <div class="ctabox" style="padding:26px;margin-bottom:18px">
+                <h3 style="font-size:1.5rem">Rather talk first?</h3>
+                <p style="margin:0;color:#433c33">Pick a 20-minute slot on my calendar.</p>
+                <div class="row"><a class="btn ink" href={site.booking.call}>Book a call</a></div>
+              </div>
+            )}
+            {site.booking.topmate && (
+              <div style="border:2px solid var(--ink);padding:26px">
+                <h3 style="font-size:1.4rem;margin:0 0 8px">CFP reviews and 1:1 mentoring</h3>
+                <p style="margin:0 0 16px;color:#433c33">For individuals: abstract reviews, talk coaching and DevRel career chats.</p>
+                <a class="btn" href={site.booking.topmate}>Book on Topmate</a>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{site.turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<script>
+  document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const el = document.getElementById(b.dataset.copy ?? '');
+      if (!el) return;
+      await navigator.clipboard.writeText(el.textContent ?? '');
+      const was = b.textContent;
+      b.textContent = 'Copied';
+      setTimeout(() => (b.textContent = was), 1500);
+    });
+  });
+</script>
+</Base>

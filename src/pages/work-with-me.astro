@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, talks, roundDown } from '../lib/data';
+---
+<Base title={`Work with me · ${site.person}`} description={`Developer relations and content GTM, keynotes and talks, CFP reviews and mentoring with ${site.person}.`}>
+<div class="wrap">
+  <header class="phead">
+    <div class="crumbs"><a href="/">Home</a> / Work with me</div>
+    <h1>Work <em class="serif" style="color:var(--saffron)">with me</em></h1>
+    <p>Three ways I work with teams, event organisers and people building a career in cloud native.</p>
+  </header>
+
+  <section class="sec">
+    <div class="doors">
+      <div class="door">
+        <div><div class="n">01 · Teams</div><h3>Developer relations and content GTM</h3>
+        <p>DevRel programs, launch content and the technical story that gets an infrastructure or AI product picked up by the right community.</p>
+        <p>That can be a launch, a content plan for a developer audience, talks and demos built on how people really use the product, or a plan for the conferences and communities worth showing up in.</p></div>
+        <a href="/speaking/#request">Send a request</a>
+      </div>
+      <div class="door">
+        <div><div class="n">02 · Organisers</div><h3>Keynotes, talks and panels</h3>
+        <p>Platform engineering, governing AI agents on Kubernetes, developer experience. {roundDown(talks.length)} talks so far, from KubeCon main stages to community meetups.</p>
+        <p>Bios, headshots, topics and logistics are all in the speaker kit.</p></div>
+        <a href="/speaking/">Speaker kit</a>
+      </div>
+      <div class="door">
+        <div><div class="n">03 · Individuals</div><h3>CFP reviews and 1:1 mentoring</h3>
+        <p>Abstract reviews, talk coaching and DevRel career chats, from someone who has sat on program committees and in the speaker's seat.</p></div>
+        {site.booking.topmate ? <a href={site.booking.topmate}>Book on Topmate</a> : <a href="/speaking/#request">Send a request</a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="ctabox">
+      <h3>Not sure which one fits?</h3>
+      <p style="margin:0;color:#433c33">Tell me what you're working on. I reply to every request within a week.</p>
+      <div class="row">
+        <a class="btn ink" href="/speaking/#request">Send a request</a>
+        {site.booking.call && <a class="btn" href={site.booking.call}>Book a 20-min call</a>}
+      </div>
+    </div>
+  </section>
+</div>
+</Base>

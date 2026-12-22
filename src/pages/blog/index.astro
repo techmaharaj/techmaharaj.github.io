@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site, articles, roundDown } from '../../lib/data';
+import { getPosts } from '../../lib/blog';
+
+const posts = await getPosts();
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<Base title={`Blog · ${site.person}`} description={`Posts by ${site.person} on platform engineering, AI agents on Kubernetes and developer relations.`}>
+<div class="wrap">
+  <header class="phead">
+    <div class="crumbs"><a href="/">Home</a> / Blog</div>
+    <h1>The <em class="serif" style="color:var(--saffron)">blog</em></h1>
+    <p>Long-form posts on platform engineering, AI agents on Kubernetes and developer relations. Published here first.</p>
+  </header>
+  <section class="sec" style="padding-top:20px">
+    {posts.length ? (
+      <ul class="plist">
+        {posts.map((p) => <li><span class="meta">{fmt(p.data.date)}</span><br><a href={`/blog/${p.id}/`}>{p.data.title}</a><p>{p.data.description}</p></li>)}
+      </ul>
+    ) : (
+      <p class="empty">The first posts are on their way. Until then, {roundDown(articles.length)} articles I've written for other sites are on the <a href="/articles/">articles page</a>.</p>
+    )}
+  </section>
+</div>
+</Base>

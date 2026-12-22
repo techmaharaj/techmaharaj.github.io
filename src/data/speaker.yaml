@@ -1,0 +1,52 @@
+# Speaker kit copy at /speaking/. [text](url) makes a link.
+bios:
+  short: >-
+    Atulpriya Sharma is a Principal Developer Advocate at Improving and a CNCF Ambassador. He co-chaired
+    KubeCon + CloudNativeCon India 2025, co-chairs the CNCF Platform Engineering Technical Community Group,
+    and speaks and writes about platform engineering and AI governance.
+  medium: >-
+    Atulpriya Sharma, known as Maharaj in the cloud native community, is a Principal Developer Advocate at
+    Improving and a CNCF Ambassador. He co-chaired KubeCon + CloudNativeCon India 2025, co-chairs the CNCF
+    Platform Engineering Technical Community Group and organises Cloud Native Hyderabad. He has spoken at
+    every KubeCon since Chicago 2023, with keynotes at KubeCon India and several KCDs. His work sits where
+    platform engineering meets developer experience, and lately, where platforms meet AI agents. He also
+    contributed to the Certified Cloud Native Platform Engineering Associate exam.
+  long: >-
+    Atulpriya Sharma leads developer relations at Improving (formerly InfraCloud), where he turns
+    infrastructure that's hard to explain into talks, content and programs developers actually use. Known as
+    Maharaj across the cloud native community, he is a CNCF Ambassador, co-chaired KubeCon + CloudNativeCon
+    India 2025, and co-chairs the CNCF Platform Engineering Technical Community Group. He has spoken at every
+    KubeCon since Chicago 2023, given keynotes at KubeCon India 2025, KCD Sri Lanka and KCD Gujarat, and
+    served on program committees for KubeCon Europe, North America, India and China. Before developer
+    relations he spent seven years at Wipro across testing, automation and app development, which is why
+    most of his talks start with what breaks. He writes about platform engineering, golden paths and AI
+    governance for Testkube, CNCF and The New Stack, and has been blogging since 2012. He holds a B.Tech in
+    Computer Science and a PGDM in Marketing, and lives in Hyderabad.
+topics:
+  - title: Platforms that govern AI agents
+    text: Identity, accountability and policy for agents on Kubernetes. [The Prompt Layer](/talks/the-prompt-layer/), [Your Most Privileged User Isn't Human](/talks/your-most-privileged-user-isnt-human/).
+  - title: Platform engineering beyond the portal
+    text: Golden paths, abstraction debt, platform economics, and why adoption is the real metric.
+  - title: Developer experience as a business lever
+    text: How technical friction shows up in revenue, hiring and churn. From the KubeCon India keynote, [DX Is the New UX](/talks/dx-is-the-new-ux/).
+  - title: Building communities and conference careers
+    text: CFPs, program committees and running a community group, from someone who has sat on both sides.
+formats: "Formats: keynote (20 to 30 min), session (25 to 40 min), workshop, panel, fireside chat, podcast."
+stages: >-
+  KubeCon + CloudNativeCon North America · Europe · India  /  Platform Engineering Day  /  Open Source
+  SecurityCon  /  PlatformCon  /  KCD New York · Sri Lanka · Gujarat · New Delhi · Bengaluru · Chennai ·
+  Kerala · Hyderabad · Pakistan  /  Cloud Native Rejekts  /  DevOpsDays Kerala  /  CloudXAI Summit  /
+  BrightTALK  /  Packt
+logistics:
+  - label: Based in
+    text: Hyderabad, India (IST, UTC+5:30)
+  - label: Travel
+    text: Happy to travel. I ask for return flights and a two-night stay
+  - label: AV
+    text: HDMI or USB-C, clicker, lapel mic; live demos need a stable network
+  - label: Name
+    text: Atul (A-tool) is easiest. "Maharaj" works too
+  - label: Recording
+    text: Fine to record and publish; please send me the link
+  - label: Lead time
+    text: 4+ weeks for a new talk, less for an existing one

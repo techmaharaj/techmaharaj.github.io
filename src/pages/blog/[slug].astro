@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import { site } from '../../lib/data';
+import { getPosts } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props as { post: CollectionEntry<'blog'> };
+const { Content } = await render(post);
+const d = post.data;
+const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={d.title} description={d.description} ogType="article">
+<div class="wrap">
+  <header class="phead">
+    <div class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></div>
+    <h1 style="font-size:3.4rem;max-width:18em">{d.title}</h1>
+    <p class="meta" style="font-size:1rem">{site.person} · {fmt(d.date)}{d.updated && ` · updated ${fmt(d.updated)}`}</p>
+  </header>
+  <div class="post"><article class="prose"><Content /></article></div>
+</div>
+</Base>
