@@ -1,5 +1,5 @@
 {
- "total": 44,
+ "total": 45,
  "badges": [
   {
    "name": "CNCF Ambassador: 2025 - 2027",
@@ -15,6 +15,11 @@
    "name": "Keynote Speaker: KubeCon + CloudNativeCon India 2025",
    "url": "https://www.credly.com/badges/cb31282f-59cb-4983-8623-e6cbcd9f1ee3",
    "image": "https://images.credly.com/images/8265a9e7-3258-4824-8b2b-ccbe0cb5d3b6/blob"
+  },
+  {
+   "name": "Exam Contributor: Secure AI Associate",
+   "url": "https://www.credly.com/badges/529665a1-ab84-4096-8c5f-9e9454118d34",
+   "image": "https://images.credly.com/images/1a1541dd-1026-4c13-ae73-83fe8d4a6662/blob"
   },
   {
    "name": "Exam Contributor: Certified Cloud Native Platform Engineering Associate",
@@ -147,5 +152,5 @@
    "image": "https://images.credly.com/images/4e83a9e0-c413-4e68-833f-29f1bbb7de69/image.png"
   }
  ],
- "fetched": "2026-12-22T08:17:59.553Z"
+ "fetched": "2026-12-23T05:27:01.710Z"
 }
